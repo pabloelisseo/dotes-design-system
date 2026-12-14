@@ -1,0 +1,20 @@
+---
+import { AUTHOR, type Lang } from '../lib/i18n';
+import { copy } from '../content/about';
+const { lang } = Astro.props as { lang: Lang };
+const c = copy[lang];
+const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+---
+<h1 class="es-heading-xl">{c.h1}</h1>
+<p class="lead">{c.lead}</p>
+{c.sections.map(([heading, paragraphs]) => (
+  <section aria-labelledby={slug(heading)}>
+    <h2 id={slug(heading)} class="es-heading-l">{heading}</h2>
+    {paragraphs.map((p) => {
+      const [before, after] = p.split('{author}');
+      return after === undefined
+        ? <p class="es-body">{p}</p>
+        : <p class="es-body">{before}<a class="es-link" href={AUTHOR.url}>{AUTHOR.handle}</a>{after}</p>;
+    })}
+  </section>
+))}

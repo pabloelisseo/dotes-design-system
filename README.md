@@ -2,6 +2,21 @@
 
 An exploration of a single design system for Spain's central government (AGE),
 modelled on GOV.UK, Designers Italia and DSFR. **Not an official site or product.**
+An independent personal project by [@pabloelisseo](https://github.com/pabloelisseo), with no
+connection to the Government of Spain or any public body.
+
+### Keeping it clearly unofficial
+
+- The site has its own brand (".ES Design System · Independent project"). The Government of Spain
+  lockup (coat of arms, "GOBIERNO DE ESPAÑA", flag separator) appears **only inside the Header and
+  Footer examples**, never in the site's own header or footer. A test enforces this.
+- The phase banner reads "Unofficial" on every page and links to the About page; the footer repeats the
+  disclaimer and names the author.
+- Nothing submits data: there are no forms with `action`, and a site script cancels any `submit`.
+  The About page says the site uses no cookies, analytics or third-party services. If you add any
+  (for example the host's analytics), update that page.
+- Don't host it on a domain that suggests an official site, and don't register ".ES" with the coat of
+  arms or flag as a trademark.
 
 Penpot is the design source. Tokens flow to code automatically, components are
 rebuilt in code by hand, and the website documents both with the real code.
@@ -46,8 +61,10 @@ Routes, the side menu and the axe run over every page are generated from these.
 
 ## Coat of arms
 
-`site/public/escudo.svg` is a **placeholder**. Replace it with the official 64 px SVG
-(RD 2964/1981). Keep the 64 × 85 frame so the shield lines up with the wordmark.
+`site/public/escudo.png` is the official coat of arms (RD 2964/1981), exported from the
+Penpot file as a 256 px PNG. It is **provisional**: before production, replace it with the vector
+file from the AGE institutional identity portal. Keep the 64 × 85 frame (shield at the top) so it
+lines up with the wordmark.
 
 ## Versions
 

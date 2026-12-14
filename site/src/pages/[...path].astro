@@ -3,10 +3,12 @@ import Base from '../layouts/Base.astro';
 import Home from '../views/Home.astro';
 import Color from '../views/Color.astro';
 import Button from '../views/Button.astro';
+import About from '../views/About.astro';
 import ComponentDoc from '../views/ComponentDoc.astro';
 import { meta as homeMeta } from '../content/home';
 import { meta as colorMeta } from '../content/color';
 import { meta as buttonMeta } from '../content/button';
+import { meta as aboutMeta } from '../content/about';
 import { LANGS, type Lang } from '../lib/i18n';
 import { ALL_ROUTES } from '../lib/routes';
 import { COMPONENTS } from '../lib/components';
@@ -25,6 +27,7 @@ const handWritten = {
   home: { View: Home, meta: homeMeta },
   color: { View: Color, meta: colorMeta },
   button: { View: Button, meta: buttonMeta },
+  about: { View: About, meta: aboutMeta },
 } as const;
 const doc = COMPONENTS.find((c) => c.id === page);
 const hw = handWritten[page as keyof typeof handWritten];

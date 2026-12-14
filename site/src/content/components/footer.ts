@@ -8,7 +8,7 @@ ${links.map((l) => `      <li><a class="es-footer__link" href="#">${l}</a></li>`
     <hr class="es-footer__divider">
     <div class="es-footer__bottom">
       <span class="es-footer__lockup">
-        <img class="es-footer__escudo" src="/escudo.svg" alt="" width="64" height="85">
+        <img class="es-footer__escudo" src="/escudo.png" alt="" width="64" height="85">
         <span class="es-footer__wordmark" lang="es">GOBIERNO<br>DE ESPAÑA</span>
       </span>
       <p class="es-footer__legal">${legal}</p>

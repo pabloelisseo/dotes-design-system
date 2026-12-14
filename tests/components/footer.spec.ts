@@ -40,15 +40,25 @@ test.describe('Footer', () => {
     expect(await css(link, 'background-color')).toBe('rgb(255, 221, 0)');
   });
 
-  test('lockup and legal text slot', async ({ page }) => {
+  test('example: lockup and legal text slot', async ({ page }) => {
     await page.goto(PAGES[2]);
-    const footer = page.locator('body > footer.es-footer');
+    const footer = page.locator('.example__preview footer.es-footer').first();
     const escudo = await footer.locator('.es-footer__escudo').boundingBox();
     expect([escudo?.width, escudo?.height]).toEqual([64, 85]);
     expect(await css(footer.locator('.es-footer__wordmark'), 'font-weight')).toBe('700');
     const legal = footer.locator('.es-footer__legal');
     expect(await css(legal, 'font-size')).toBe('14px');
     expect(await css(legal, 'color')).toBe('rgb(75, 85, 99)'); // color.text.secondary
-    await expect(legal).toContainText("Text legal de l'organisme");
+  });
+
+  test('site footer: no government lockup; disclaimer with author, About and GitHub links', async ({ page }) => {
+    await page.goto(PAGES[0]);
+    const footer = page.locator('body > footer.es-footer');
+    await expect(footer.locator('.es-footer__lockup, .es-footer__escudo, .es-footer__wordmark')).toHaveCount(0);
+    const legal = footer.locator('.es-footer__legal');
+    await expect(legal).toContainText('No es un sitio oficial');
+    await expect(legal.getByRole('link', { name: '@pabloelisseo' })).toHaveAttribute('href', 'https://github.com/pabloelisseo');
+    await expect(footer.getByRole('link', { name: 'Acerca de este proyecto' })).toHaveAttribute('href', '/acerca-de/');
+    await expect(footer.getByRole('link', { name: 'GitHub', exact: true })).toHaveAttribute('href', 'https://github.com/pabloelisseo');
   });
 });

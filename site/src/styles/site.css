@@ -5,6 +5,11 @@ html { scroll-padding-top: var(--es-spacing-5); }
 body { margin: 0; }
 img { max-width: 100%; }
 
+/* The site's own brand in the header: name plus "independent project", no government lockup. */
+.site-brand { display: flex; flex-direction: column; justify-content: center; min-height: 64px; }
+.site-brand__note { font-size: var(--es-font-size-sm); font-weight: var(--es-font-weight-regular); color: var(--es-color-text-secondary); }
+.es-header__identity:focus-visible .site-brand__note { color: inherit; }
+
 .site-width { max-width: 1280px; margin-inline: auto; padding-inline: var(--es-spacing-6); }
 @media (max-width: 40em) { .site-width { padding-inline: var(--es-spacing-4); } }
 
@@ -26,7 +31,8 @@ img { max-width: 100%; }
 }
 .side-nav ul { list-style: none; margin: 0 0 var(--es-spacing-5); padding: 0; }
 .side-nav li { margin-bottom: var(--es-spacing-2); }
-.side-nav__home { display: inline-block; margin-bottom: var(--es-spacing-5); }
+.side-nav__home { display: block; width: fit-content; margin-bottom: var(--es-spacing-2); }
+.side-nav__home + .side-nav__home { margin-bottom: var(--es-spacing-5); }
 .side-nav__heading { font-size: var(--es-font-size-sm); text-transform: uppercase; letter-spacing: .04em; color: var(--es-color-text-secondary); margin: 0 0 var(--es-spacing-2); }
 .side-nav a[aria-current='page'] { font-weight: var(--es-font-weight-bold); color: var(--es-color-text-primary); text-decoration: none; border-left: var(--es-border-width-thick) solid var(--es-color-action-primary-bg); padding-left: var(--es-spacing-2); margin-left: calc(-1 * var(--es-spacing-3)); }
 

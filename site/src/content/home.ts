@@ -1,15 +1,15 @@
 import type { Localised } from '../lib/i18n';
 
 export const meta: Localised<{ title: string; description: string }> = {
-  es: { title: 'Inicio', description: 'Estilos y componentes para los servicios digitales de la Administración General del Estado.' },
-  en: { title: 'Home', description: "Styles and components for the digital services of Spain's central government." },
-  ca: { title: 'Inici', description: "Estils i components per als serveis digitals de l'Administració General de l'Estat." },
+  es: { title: 'Inicio', description: 'Propuesta independiente y no oficial de estilos y componentes para los servicios digitales de la Administración General del Estado.' },
+  en: { title: 'Home', description: "An independent, unofficial proposal of styles and components for the digital services of Spain's central government." },
+  ca: { title: 'Inici', description: "Proposta independent i no oficial d'estils i components per als serveis digitals de l'Administració General de l'Estat." },
 };
 
 export const copy = {
   es: {
     h1: '.ES Sistema de diseño',
-    lead: 'Estilos y componentes para que los servicios digitales de la Administración General del Estado se vean y funcionen igual, y sean accesibles para todo el mundo.',
+    lead: 'Una propuesta independiente de estilos y componentes para que los servicios digitales de la Administración General del Estado se vean y funcionen igual, y sean accesibles para todo el mundo.',
     start: 'Empezar ahora',
     whatH: 'Qué incluye esta versión',
     what: [
@@ -34,7 +34,7 @@ export const copy = {
   },
   en: {
     h1: '.ES Design System',
-    lead: "Styles and components so that the digital services of Spain's central government look and work the same, and are accessible to everyone.",
+    lead: "An independent proposal of styles and components so that the digital services of Spain's central government look and work the same, and are accessible to everyone.",
     start: 'Start now',
     whatH: 'What this version includes',
     what: [
@@ -59,7 +59,7 @@ export const copy = {
   },
   ca: {
     h1: '.ES Sistema de disseny',
-    lead: "Estils i components perquè els serveis digitals de l'Administració General de l'Estat es vegin i funcionin igual, i siguin accessibles per a tothom.",
+    lead: "Una proposta independent d'estils i components perquè els serveis digitals de l'Administració General de l'Estat es vegin i funcionin igual, i siguin accessibles per a tothom.",
     start: 'Comença ara',
     whatH: 'Què inclou aquesta versió',
     what: [

@@ -28,7 +28,7 @@ const fullTitle = page === 'home' ? `.ES ${t.serviceName}` : `${title} – .ES $
     <meta name="description" content={description} />
     <meta name="robots" content="noindex" />
     {LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(ALL_ROUTES[page][l], Astro.site)} />)}
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 16'><rect width='4' height='4' fill='%23AD191B'/><rect y='4' width='4' height='8' fill='%23F9BC01'/><rect y='12' width='4' height='4' fill='%23AD191B'/></svg>" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%231A4B8C'/><circle cx='5' cy='11' r='1.6' fill='white'/></svg>" />
   </head>
   <body class="es-template">
     <a href="#main" class="es-skip-link">{t.skip}</a>
@@ -43,5 +43,9 @@ const fullTitle = page === 'home' ? `.ES ${t.serviceName}` : `${title} – .ES $
     </div>
     <Footer lang={lang} />
     <script>import '@es/frontend/es-frontend.js';</script>
+    <script>
+      // Examples only: nothing on this site sends or stores data, even if an example contains a form.
+      document.addEventListener('submit', (e) => e.preventDefault());
+    </script>
   </body>
 </html>

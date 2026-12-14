@@ -1,23 +1,21 @@
 ---
-import { UI, type Lang } from '../lib/i18n';
+import { UI, AUTHOR, type Lang } from '../lib/i18n';
+import { ALL_ROUTES } from '../lib/routes';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = UI[lang];
-const hrefs = ['#', 'https://github.com/', '#'];
+const [before, after] = t.legal.split('{author}');
 ---
+<!-- The site's own footer: no Government of Spain lockup (see the Footer component page for that). -->
 <footer class="es-footer">
   <div class="es-footer__container">
     <ul class="es-footer__links">
-      {t.footerLinks.map((label, i) => <li><a class="es-footer__link" href={hrefs[i]}>{label}</a></li>)}
+      <li><a class="es-footer__link" href={ALL_ROUTES.about[lang]}>{t.footerLinks.about}</a></li>
+      <li><a class="es-footer__link" href={AUTHOR.url}>{t.footerLinks.github}</a></li>
     </ul>
     <hr class="es-footer__divider" />
     <div class="es-footer__bottom">
-      <span class="es-footer__lockup">
-        <img class="es-footer__escudo" src="/escudo.svg" alt="" width="64" height="85" />
-        <span class="es-footer__wordmark" lang="es">GOBIERNO<br />DE ESPAÑA</span>
-      </span>
-      <!-- Slot: each body writes its own reuse conditions (Ley 37/2007). -->
-      <p class="es-footer__legal">{t.legal}</p>
+      <p class="es-footer__legal">{before}<a class="es-footer__link" href={AUTHOR.url}>{AUTHOR.handle}</a>{after}</p>
     </div>
   </div>
 </footer>

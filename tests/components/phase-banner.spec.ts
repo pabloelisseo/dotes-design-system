@@ -33,7 +33,7 @@ test.describe('Phase banner', () => {
   test('the site shows its own phase banner under the header', async ({ page }) => {
     await page.goto(PAGES[1]);
     const banner = page.locator('header > .site-width > .es-phase-banner');
-    await expect(banner.locator('.es-tag')).toHaveText('Exploration');
+    await expect(banner.locator('.es-tag')).toHaveText('Unofficial');
     const header = await page.locator('header > .es-header').boundingBox();
     const b = await banner.boundingBox();
     expect(b!.y).toBeGreaterThanOrEqual(header!.y + header!.height);

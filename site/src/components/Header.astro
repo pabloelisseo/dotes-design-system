@@ -10,13 +10,13 @@ const t = UI[lang];
 <header>
   <div class="es-header">
     <div class="es-header__container">
+      <!-- The site's own identity. The Government of Spain lockup (escudo, wordmark, flag)
+           appears only inside the Header and Footer examples, never as this site's brand. -->
       <a class="es-header__identity" href={ALL_ROUTES.home[lang]}>
-        <span class="es-header__lockup">
-          <img class="es-header__escudo" src="/escudo.svg" alt="" width="64" height="85" />
-          <span class="es-header__wordmark" lang="es">GOBIERNO<br />DE ESPAÑA</span>
+        <span class="site-brand">
+          <span class="es-header__service">.ES {t.serviceName}</span>
+          <span class="site-brand__note">{t.independent}</span>
         </span>
-        <span class="es-header__flag" aria-hidden="true"></span>
-        <span class="es-header__service">.ES {t.serviceName}</span>
       </a>
       <nav class="es-header__languages" aria-label={t.langNav}>
         <ul class="es-header__language-list">
@@ -35,7 +35,7 @@ const t = UI[lang];
     <div class="es-phase-banner">
       <p class="es-phase-banner__content">
         <strong class="es-tag es-phase-banner__tag">{t.phase}</strong>
-        <span class="es-phase-banner__text">{t.phaseText}</span>
+        <span class="es-phase-banner__text">{t.phaseText} <a class="es-link" href={ALL_ROUTES.about[lang]}>{t.phaseLink}</a></span>
       </p>
     </div>
   </div>

@@ -14,6 +14,7 @@ const groups = [
   <details class="side-nav__disclosure" open>
   <summary class="side-nav__toggle">{t.menu}</summary>
   <a class:list={['es-link', 'es-link--no-visited-state', 'side-nav__home']} href={ALL_ROUTES.home[lang]} aria-current={page === 'home' ? 'page' : undefined}>{t.nav.home}</a>
+  <a class:list={['es-link', 'es-link--no-visited-state', 'side-nav__home']} href={ALL_ROUTES.about[lang]} aria-current={page === 'about' ? 'page' : undefined}>{t.nav.about}</a>
   {groups.map((g) => (
     <>
       <h2 class="side-nav__heading">{g.label}</h2>

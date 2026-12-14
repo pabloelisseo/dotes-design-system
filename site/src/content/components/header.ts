@@ -5,7 +5,7 @@ const header = (l: L) => `<header class="es-header">
   <div class="es-header__container">
     <a class="es-header__identity" href="#">
       <span class="es-header__lockup">
-        <img class="es-header__escudo" src="/escudo.svg" alt="" width="64" height="85">
+        <img class="es-header__escudo" src="/escudo.png" alt="" width="64" height="85">
         <span class="es-header__wordmark" lang="es">GOBIERNO<br>DE ESPAÑA</span>
       </span>
       <span class="es-header__flag" aria-hidden="true"></span>
@@ -24,7 +24,7 @@ const simple = (service: string) => `<header class="es-header">
   <div class="es-header__container">
     <a class="es-header__identity" href="#">
       <span class="es-header__lockup">
-        <img class="es-header__escudo" src="/escudo.svg" alt="" width="64" height="85">
+        <img class="es-header__escudo" src="/escudo.png" alt="" width="64" height="85">
         <span class="es-header__wordmark" lang="es">GOBIERNO<br>DE ESPAÑA</span>
       </span>
       <span class="es-header__flag" aria-hidden="true"></span>
@@ -79,7 +79,7 @@ export const component: ComponentDoc = {
       { type: 'p', text: 'Si pones un aviso de fase justo debajo, envuelve los dos en un <header> y usa <div class="es-header"> para la cabecera. Así el aviso queda debajo de la línea azul y dentro de la zona de cabecera.' },
       { type: 'code', label: withBanner.es, code: structure('es') },
       { type: 'h2', text: 'El escudo' },
-      { type: 'p', text: 'El escudo de esta página es un marcador de posición. Usa la imagen oficial a 64 × 85 px. Como el texto «GOBIERNO DE ESPAÑA» ya va al lado, la imagen lleva alt="" para no repetirlo.' },
+      { type: 'p', text: 'El escudo es el modelo oficial del RD 2964/1981, tomado de Penpot como PNG de 256 px. Va arriba en un marco de 64 × 85 px. Es provisional: antes de producción hay que cambiarlo por el archivo vectorial del portal de imagen institucional de la AGE. Como el texto «GOBIERNO DE ESPAÑA» ya va al lado, la imagen lleva alt="" para no repetirlo.' },
       { type: 'h2', text: 'Accesibilidad' },
       { type: 'list', items: [
         'Usa <header> fuera de <main> para que sea el punto de referencia «banner» de la página.',
@@ -109,7 +109,7 @@ export const component: ComponentDoc = {
       { type: 'p', text: 'If you put a phase banner straight underneath, wrap both in a <header> and use <div class="es-header"> for the header. That way the banner sits below the blue line and inside the header area.' },
       { type: 'code', label: withBanner.en, code: structure('en') },
       { type: 'h2', text: 'The coat of arms' },
-      { type: 'p', text: 'The coat of arms on this page is a placeholder. Use the official image at 64 × 85px. Since “GOBIERNO DE ESPAÑA” is written next to it, the image has alt="" so it is not read twice.' },
+      { type: 'p', text: 'The coat of arms is the official design from RD 2964/1981, taken from Penpot as a 256px PNG. It sits at the top of a 64 × 85px frame. It is provisional: before production, replace it with the vector file from the AGE institutional identity portal. Since “GOBIERNO DE ESPAÑA” is written next to it, the image has alt="" so it is not read twice.' },
       { type: 'h2', text: 'Accessibility' },
       { type: 'list', items: [
         'Use <header> outside <main> so it becomes the page’s “banner” landmark.',
@@ -139,7 +139,7 @@ export const component: ComponentDoc = {
       { type: 'p', text: "Si poses un avís de fase just a sota, embolcalla tots dos en un <header> i fes servir <div class=\"es-header\"> per a la capçalera. Així l'avís queda sota la línia blava i dins de la zona de capçalera." },
       { type: 'code', label: withBanner.ca, code: structure('ca') },
       { type: 'h2', text: "L'escut" },
-      { type: 'p', text: "L'escut d'aquesta pàgina és un marcador de posició. Fes servir la imatge oficial a 64 × 85 px. Com que el text «GOBIERNO DE ESPAÑA» ja hi és al costat, la imatge porta alt=\"\" perquè no es llegeixi dues vegades." },
+      { type: 'p', text: "L'escut és el model oficial del RD 2964/1981, pres de Penpot com a PNG de 256 px. Va a dalt en un marc de 64 × 85 px. És provisional: abans de producció cal canviar-lo pel fitxer vectorial del portal d'imatge institucional de l'AGE. Com que el text «GOBIERNO DE ESPAÑA» ja hi és al costat, la imatge porta alt=\"\" perquè no es llegeixi dues vegades." },
       { type: 'h2', text: 'Accessibilitat' },
       { type: 'list', items: [
         'Fes servir <header> fora de <main> perquè sigui el punt de referència «banner» de la pàgina.',

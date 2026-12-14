@@ -22,10 +22,13 @@ test.describe('Header', () => {
     expect(await css(header, 'background-color')).toBe('rgb(255, 255, 255)');
     expect(await css(header.locator('.es-header__container'), 'padding-top')).toBe('20px');
 
-    const escudo = await header.locator('.es-header__escudo').boundingBox();
+    // The lockup only lives in the examples: the site's own header has no government identity.
+    await expect(header.locator('.es-header__lockup, .es-header__flag')).toHaveCount(0);
+    const example = page.locator('.example__preview .es-header').first();
+    const escudo = await example.locator('.es-header__escudo').boundingBox();
     expect([escudo?.width, escudo?.height]).toEqual([64, 85]);
 
-    const wordmark = header.locator('.es-header__wordmark');
+    const wordmark = example.locator('.es-header__wordmark');
     expect(await css(wordmark, 'font-size')).toBe('16px');
     expect(await css(wordmark, 'font-weight')).toBe('700');
     const w = await wordmark.boundingBox();
@@ -37,16 +40,27 @@ test.describe('Header', () => {
     expect(await css(service, 'color')).toBe('rgb(17, 24, 39)');
   });
 
+  test('site header: own brand, "independent project" and an unofficial banner linking to About', async ({ page }) => {
+    await page.goto(PAGES[1]);
+    const header = page.locator('body > header');
+    await expect(header.locator('.es-header__service')).toHaveText('.ES Design System');
+    await expect(header.locator('.site-brand__note')).toHaveText('Independent project');
+    const banner = header.locator('.es-phase-banner');
+    await expect(banner.locator('.es-tag')).toHaveText('Unofficial');
+    await expect(banner).toContainText('no connection to the Government of Spain');
+    await expect(banner.getByRole('link', { name: 'Find out more' })).toHaveAttribute('href', '/en/about/');
+  });
+
   test('flag separator: 4×48, red / yellow / red', async ({ page, isMobile }) => {
     test.skip(isMobile, 'the flag hides on narrow screens');
     await page.goto(PAGES[0]);
-    const flag = page.locator('body .es-header__flag').first();
+    const flag = page.locator('.example__preview .es-header__flag').first();
     const box = await flag.boundingBox();
     expect([box?.width, box?.height]).toEqual([4, 48]);
     const img = await css(flag, 'background-image');
     expect(img).toContain('rgb(173, 25, 27)'); // color.red.700
     expect(img).toContain('rgb(249, 188, 1)'); // color.yellow.flag
-    const lockup = await page.locator('body .es-header__lockup').first().boundingBox();
+    const lockup = await page.locator('.example__preview .es-header__lockup').first().boundingBox();
     expect(Math.round(box!.x - (lockup!.x + lockup!.width))).toBe(24); // identity gap
   });
 
@@ -80,7 +94,7 @@ test.describe('Header', () => {
     const nav = await page.locator('body > header .es-header__languages').boundingBox();
     if (isMobile) {
       expect(nav!.y).toBeGreaterThanOrEqual(identity!.y + identity!.height);
-      await expect(page.locator('body > header .es-header__flag')).toBeHidden();
+      await expect(page.locator('.example__preview .es-header__flag').first()).toBeHidden();
     } else {
       expect(nav!.x).toBeGreaterThan(identity!.x + identity!.width);
       expect(nav!.y).toBeLessThan(identity!.y + identity!.height);

@@ -1,0 +1,100 @@
+/*
+ * Button v0.1.0 — mirrors the "Button" variant set in Penpot
+ * (Type: Primary | Secondary | Warning | Start | Inverse × State: Default | Hover | Focus).
+ * No disabled state, on purpose.
+ *
+ * Every button carries a 2px border (transparent when filled), so all types
+ * share the same 48px height and the focus "gap" can reuse that border.
+ */
+.es-button {
+  --_bg: var(--es-color-action-primary-bg);
+  --_bg-hover: var(--es-color-action-primary-bg-hover);
+  --_text: var(--es-color-action-primary-text);
+  --_border: transparent;
+  --_py: var(--es-button-padding-y);
+  --_px: var(--es-button-padding-x);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--es-button-gap);
+  margin: 0;
+  padding: calc(var(--_py) - var(--es-button-border-width)) calc(var(--_px) - var(--es-button-border-width));
+  border: var(--es-button-border-width) solid var(--_border);
+  border-radius: var(--es-button-radius);
+  background: var(--_bg);
+  color: var(--_text);
+  font-family: var(--es-font-family-base);
+  font-size: var(--es-font-size-md);
+  font-weight: var(--es-font-weight-semibold);
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  vertical-align: top;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Link buttons keep their colours after a visit. */
+.es-button:link,
+.es-button:visited { color: var(--_text); text-decoration: none; }
+
+.es-button:hover { background: var(--_bg-hover); color: var(--_text); }
+
+.es-button:focus { outline: none; }
+.es-button:focus-visible {
+  outline: var(--es-focus-ring-width) solid var(--es-focus-ring-color, var(--es-color-focus-ring));
+  outline-offset: 0;
+  border-color: var(--es-focus-gap-color, var(--es-color-focus-gap));
+}
+
+/* Types */
+.es-button--secondary {
+  --_bg: var(--es-color-action-secondary-bg);
+  --_bg-hover: var(--es-color-action-secondary-bg-hover);
+  --_text: var(--es-color-action-secondary-text);
+  --_border: var(--es-color-action-secondary-border);
+}
+
+.es-button--warning {
+  --_bg: var(--es-color-action-warning-bg);
+  --_bg-hover: var(--es-color-action-warning-bg-hover);
+  --_text: var(--es-color-action-warning-text);
+}
+
+.es-button--inverse {
+  --_bg: var(--es-color-action-inverse-bg);
+  --_bg-hover: var(--es-color-action-inverse-bg-hover);
+  --_text: var(--es-color-action-inverse-text);
+}
+
+.es-button--start {
+  --_py: var(--es-button-start-padding-y);
+  --_px: var(--es-button-start-padding-x);
+  font-size: var(--es-font-size-lg);
+  font-weight: var(--es-font-weight-bold);
+}
+
+.es-button__icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+/* Groups: buttons (and links) side by side, wrapping on narrow screens. */
+.es-button-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--es-spacing-4);
+  margin-bottom: var(--es-spacing-6);
+}
+
+@media (forced-colors: active) {
+  .es-button { border-color: ButtonText; }
+  .es-button:focus-visible { outline-color: Highlight; }
+}

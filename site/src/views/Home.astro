@@ -1,0 +1,59 @@
+---
+import { ROUTES, PENPOT_URL, type Lang } from '../lib/i18n';
+import { copy } from '../content/home';
+import pkg from '@es/frontend/package.json';
+
+
+
+const { lang } = Astro.props as { lang: Lang };
+const c = copy[lang];
+const install = 'npm install @es/tokens @es/frontend';
+const links = `<link rel="stylesheet" href="node_modules/@es/tokens/dist/tokens.css">
+<link rel="stylesheet" href="node_modules/@es/frontend/dist/es-frontend.css">`;
+---
+<h1 class="es-heading-xl">{c.h1}</h1>
+<p class="lead">{c.lead}</p>
+<a href="#empezar" role="button" draggable="false" class="es-button es-button--start" style="margin-bottom: var(--es-spacing-7)">
+  {c.start}
+  <svg class="es-button__icon" aria-hidden="true" focusable="false" viewBox="0 0 20 20"><path d="M11.3 3.3 10 4.6l4.4 4.5H2v1.8h12.4L10 15.4l1.3 1.3L18 10z"/></svg>
+</a>
+
+<section aria-labelledby="what">
+  <h2 id="what" class="es-heading-l">{c.whatH}</h2>
+  <ul class="cards">
+    {c.what.map(([title, text, id]) => (
+      <li>
+        <h3 class="es-heading-s"><a class="es-link" href={ROUTES[id as 'color' | 'button'][lang]}>{title}</a></h3>
+        <p class="es-body">{text}</p>
+      </li>
+    ))}
+  </ul>
+  <p class="es-body es-caption">{c.whatNote}</p>
+</section>
+
+<section aria-labelledby="empezar">
+  <h2 id="empezar" class="es-heading-l" tabindex="-1">{c.getH}</h2>
+  <p class="es-body">{c.get1}</p>
+  <div class="example"><pre tabindex="0" aria-label={c.get1}><code>{install}</code></pre></div>
+  <p class="es-body">{c.get2}</p>
+  <div class="example"><pre tabindex="0" aria-label={c.get2}><code>{links}</code></pre></div>
+  <p class="es-body">{c.get3}</p>
+</section>
+
+<section aria-labelledby="princ">
+  <h2 id="princ" class="es-heading-l">{c.princH}</h2>
+  <ul class="cards">
+    {c.princ.map(([title, text]) => (
+      <li><h3 class="es-heading-s">{title}</h3><p class="es-body">{text}</p></li>
+    ))}
+  </ul>
+</section>
+
+<section aria-labelledby="design">
+  <h2 id="design" class="es-heading-l">{c.designH}</h2>
+  <p class="es-body">{c.design}</p>
+  <dl class="meta-list">
+    <dt>@es/frontend</dt><dd>{c.version} {pkg.version}</dd>
+  </dl>
+  <p class="es-body"><a class="es-link" href={PENPOT_URL}>{c.designLink}</a></p>
+</section>

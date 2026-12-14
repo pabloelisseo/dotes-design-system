@@ -1,0 +1,108 @@
+---
+import { type Lang } from '../lib/i18n';
+import { tokens, byName } from '../lib/tokens';
+import { contrast, fmt } from '../lib/contrast';
+import { brand, pairs, groups, copy } from '../content/color';
+
+const { lang } = Astro.props as { lang: Lang };
+const c = copy[lang];
+const rgb = (hex: string) => [0, 2, 4].map((i) => parseInt(hex.slice(1 + i, 3 + i), 16)).join(', ');
+const semantic = tokens.filter((t) => t.set === 'semantic' && t.type === 'color');
+const core = tokens.filter((t) => t.set === 'core' && t.type === 'color');
+const pairRows = pairs.map(([fg, bg, use, min]) => {
+  const ratio = contrast(byName(fg).value, byName(bg).value);
+  return { fg: byName(fg), bg: byName(bg), use: use[lang], min, ratio, ok: ratio >= min };
+});
+---
+<h1 class="es-heading-xl">{c.h1}</h1>
+<p class="lead">{c.lead}</p>
+
+<section>
+  <h2 id="brand" class="es-heading-l">{c.brandH}</h2>
+  <p class="es-body">{c.brandIntro}</p>
+  <div class="table-wrap" role="region" tabindex="0" aria-labelledby="brand">
+    <table class="table">
+      <thead><tr><th scope="col">{c.cols.colour}</th><th scope="col">{c.cols.hex}</th><th scope="col">{c.cols.rgb}</th><th scope="col">{c.cols.cmyk}</th><th scope="col">{c.cols.pantone}</th><th scope="col">{c.cols.token}</th></tr></thead>
+      <tbody>
+        {brand.map((b) => {
+          const t = byName(b.token);
+          return (
+            <tr>
+              <th scope="row"><span class="swatch" style={`background:${t.value}`}></span> {b.name[lang]}</th>
+              <td><code>{t.value}</code></td>
+              <td class="num">{rgb(t.value)}</td>
+              <td class="num">{b.cmyk}</td>
+              <td>{b.pantone}</td>
+              <td><code>{t.name}</code></td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="semantic">
+  <h2 id="semantic" class="es-heading-l">{c.semanticH}</h2>
+  <p class="es-body">{c.semanticIntro}</p>
+  {groups.map((g) => {
+    const rows = semantic.filter((t) => t.name.startsWith(g.prefix));
+    return rows.length > 0 && (
+      <div class="table-wrap" role="region" tabindex="0" aria-labelledby={`cap-${g.prefix}`}>
+        <table class="table">
+          <caption id={`cap-${g.prefix}`}>{g.label[lang]}</caption>
+          <thead><tr><th scope="col">{c.cols.token}</th><th scope="col">{c.cols.css}</th><th scope="col">{c.cols.value}</th><th scope="col">{c.cols.alias}</th></tr></thead>
+          <tbody>
+            {rows.map((t) => (
+              <tr>
+                <th scope="row"><span class="swatch" style={`background:var(${t.cssVar})`}></span> <code>{t.name}</code></th>
+                <td><code>{t.cssVar}</code></td>
+                <td><code>{t.value}</code></td>
+                <td>{t.reference ? <code>{t.reference}</code> : '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  })}
+</section>
+
+<section>
+  <h2 id="contrast" class="es-heading-l">{c.contrastH}</h2>
+  <p class="es-body">{c.contrastIntro}</p>
+  <div class="table-wrap" role="region" tabindex="0" aria-labelledby="contrast">
+    <table class="table">
+      <thead><tr><th scope="col">{c.cols.use}</th><th scope="col">{c.cols.token}</th><th scope="col">{c.cols.ratio}</th><th scope="col">{c.cols.needed}</th><th scope="col">{c.cols.result}</th></tr></thead>
+      <tbody>
+        {pairRows.map((p) => (
+          <tr>
+            <th scope="row">
+              <span class="swatch pair-sample" style={`background:${p.bg.value};color:${p.fg.value}`} aria-hidden="true"></span>
+              {' '}{p.use}
+            </th>
+            <td><code>{p.fg.name}</code><br /><code>{p.bg.name}</code></td>
+            <td class="num">{fmt(p.ratio)}</td>
+            <td class="num">{p.min}:1</td>
+            <td class={p.ok ? 'pass' : 'fail'}>{p.ok ? c.pass : c.fail}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="core">
+  <h2 id="core" class="es-heading-l">{c.coreH}</h2>
+  <p class="es-body">{c.coreIntro}</p>
+  <ul class="swatch-grid">
+    {core.map((t) => (
+      <li>
+        <div class="chip" style={`background:var(${t.cssVar})`}></div>
+        <code>{t.name}</code>
+        <code>{t.value}</code>
+      </li>
+    ))}
+  </ul>
+  <p class="es-body-s es-caption">{c.source}</p>
+</section>

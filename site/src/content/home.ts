@@ -1,0 +1,85 @@
+import type { Localised } from '../lib/i18n';
+
+export const meta: Localised<{ title: string; description: string }> = {
+  es: { title: 'Inicio', description: 'Estilos y componentes para los servicios digitales de la Administración General del Estado.' },
+  en: { title: 'Home', description: "Styles and components for the digital services of Spain's central government." },
+  ca: { title: 'Inici', description: "Estils i components per als serveis digitals de l'Administració General de l'Estat." },
+};
+
+export const copy = {
+  es: {
+    h1: '.ES Sistema de diseño',
+    lead: 'Estilos y componentes para que los servicios digitales de la Administración General del Estado se vean y funcionen igual, y sean accesibles para todo el mundo.',
+    start: 'Empezar ahora',
+    whatH: 'Qué incluye esta versión',
+    what: [
+      ['Color', 'La paleta de marca y los colores de uso, generados desde los tokens de Penpot.', 'color'],
+      ['Botón', 'El primer componente en código: cinco tipos, con foco visible y sin JavaScript.', 'button'],
+    ],
+    whatNote: 'Los otros 22 componentes ya están diseñados en Penpot y llegarán al código uno a uno.',
+    getH: 'Cómo empezar',
+    get1: 'Instala los dos paquetes:',
+    get2: 'Carga primero los tokens y después los componentes:',
+    get3: 'Usa la fuente Poppins (400, 600 y 700). Si no está disponible, el sistema usa la fuente del dispositivo.',
+    princH: 'Principios',
+    princ: [
+      ['Accesible por defecto', 'Todo cumple WCAG 2.1 AA, el nivel exigido a las webs públicas por la norma EN 301 549.'],
+      ['Una sola fuente de verdad', 'Los valores viven en los tokens de Penpot. El código se genera a partir de ellos.'],
+      ['Funciona sin JavaScript', 'Cada componente es HTML y CSS. El JavaScript solo añade mejoras.'],
+    ],
+    designH: 'Para diseño',
+    design: 'La librería de Penpot contiene los mismos componentes, con las mismas versiones que el código.',
+    designLink: 'Abrir el archivo de Penpot',
+    version: 'Versión',
+  },
+  en: {
+    h1: '.ES Design System',
+    lead: "Styles and components so that the digital services of Spain's central government look and work the same, and are accessible to everyone.",
+    start: 'Start now',
+    whatH: 'What this version includes',
+    what: [
+      ['Colour', 'The brand palette and the colours for use, generated from the Penpot tokens.', 'color'],
+      ['Button', 'The first component in code: five types, with a visible focus state and no JavaScript.', 'button'],
+    ],
+    whatNote: 'The other 22 components are already designed in Penpot and will reach the code one by one.',
+    getH: 'Get started',
+    get1: 'Install both packages:',
+    get2: 'Load the tokens first, then the components:',
+    get3: "Use the Poppins typeface (400, 600 and 700). If it isn't available, the system falls back to the device font.",
+    princH: 'Principles',
+    princ: [
+      ['Accessible by default', 'Everything meets WCAG 2.1 AA, the level public websites must reach under EN 301 549.'],
+      ['One source of truth', 'Values live in the Penpot tokens. The code is generated from them.'],
+      ['Works without JavaScript', 'Every component is HTML and CSS. JavaScript only adds enhancements.'],
+    ],
+    designH: 'For designers',
+    design: 'The Penpot library holds the same components, with the same versions as the code.',
+    designLink: 'Open the Penpot file',
+    version: 'Version',
+  },
+  ca: {
+    h1: '.ES Sistema de disseny',
+    lead: "Estils i components perquè els serveis digitals de l'Administració General de l'Estat es vegin i funcionin igual, i siguin accessibles per a tothom.",
+    start: 'Comença ara',
+    whatH: 'Què inclou aquesta versió',
+    what: [
+      ['Color', "La paleta de marca i els colors d'ús, generats a partir dels tokens de Penpot.", 'color'],
+      ['Botó', 'El primer component en codi: cinc tipus, amb focus visible i sense JavaScript.', 'button'],
+    ],
+    whatNote: 'Els altres 22 components ja estan dissenyats a Penpot i arribaran al codi un a un.',
+    getH: 'Com començar',
+    get1: 'Instal·la els dos paquets:',
+    get2: 'Carrega primer els tokens i després els components:',
+    get3: "Fes servir la tipografia Poppins (400, 600 i 700). Si no està disponible, el sistema fa servir la del dispositiu.",
+    princH: 'Principis',
+    princ: [
+      ['Accessible per defecte', "Tot compleix WCAG 2.1 AA, el nivell exigit als webs públics per la norma EN 301 549."],
+      ['Una sola font de veritat', 'Els valors viuen als tokens de Penpot. El codi es genera a partir d’ells.'],
+      ['Funciona sense JavaScript', 'Cada component és HTML i CSS. El JavaScript només hi afegeix millores.'],
+    ],
+    designH: 'Per a disseny',
+    design: 'La llibreria de Penpot conté els mateixos components, amb les mateixes versions que el codi.',
+    designLink: 'Obre el fitxer de Penpot',
+    version: 'Versió',
+  },
+} as const;

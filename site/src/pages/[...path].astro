@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Home from '../views/Home.astro';
+import { meta as homeMeta } from '../content/home';
+import Color from '../views/Color.astro';
+import { meta as colorMeta } from '../content/color';
+import Button from '../views/Button.astro';
+import { meta as buttonMeta } from '../content/button';
+import { LANGS, ROUTES, type Lang, type PageId } from '../lib/i18n';
+
+export function getStaticPaths() {
+  return (Object.keys(ROUTES) as PageId[]).flatMap((page) =>
+    LANGS.map((lang) => {
+      const path = ROUTES[page][lang].replace(/^\/|\/$/g, '');
+      return { params: { path: path || undefined }, props: { page, lang } };
+    }),
+  );
+}
+
+const { page, lang } = Astro.props as { page: PageId; lang: Lang };
+const views = { home: Home, color: Color, button: Button };
+const metas = { home: homeMeta, color: colorMeta, button: buttonMeta };
+const View = views[page];
+const m = metas[page][lang];
+---
+<Base lang={lang} page={page} title={m.title} description={m.description}>
+  <View lang={lang} />
+</Base>

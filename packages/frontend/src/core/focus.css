@@ -1,0 +1,8 @@
+/* Shared focus ring: 3px dark ring with a 2px light gap inside.
+ * On dark surfaces (.es-surface-inverse) the ring turns yellow. */
+.es-surface-inverse {
+  background: var(--es-color-surface-inverse);
+  color: var(--es-color-text-inverse);
+  --es-focus-ring-color: var(--es-color-focus-ring-inverse);
+  --es-focus-gap-color: var(--es-color-surface-inverse);
+}

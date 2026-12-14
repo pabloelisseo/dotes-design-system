@@ -1,0 +1,33 @@
+/* Text styles from the Penpot library (Headings / Body).
+ * Line heights are not tokens yet in Penpot, so they live here for now. */
+.es-template {
+  font-family: var(--es-font-family-base);
+  font-size: var(--es-font-size-md);
+  line-height: 1.5;
+  color: var(--es-color-text-primary);
+  background: var(--es-color-surface-default);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.es-heading-xl { font-family: var(--es-font-family-base); font-size: var(--es-font-size-3xl); line-height: 1.2;  font-weight: var(--es-font-weight-bold); margin: 0 0 var(--es-spacing-6); }
+.es-heading-l  { font-family: var(--es-font-family-base); font-size: var(--es-font-size-2xl); line-height: 1.25; font-weight: var(--es-font-weight-bold); margin: 0 0 var(--es-spacing-5); }
+.es-heading-m  { font-family: var(--es-font-family-base); font-size: var(--es-font-size-xl);  line-height: 1.3;  font-weight: var(--es-font-weight-bold); margin: 0 0 var(--es-spacing-4); }
+.es-heading-s  { font-family: var(--es-font-family-base); font-size: var(--es-font-size-lg);  line-height: 1.4;  font-weight: var(--es-font-weight-bold); margin: 0 0 var(--es-spacing-4); }
+.es-body-l     { font-family: var(--es-font-family-base); font-size: var(--es-font-size-lg);  line-height: 1.5;  font-weight: var(--es-font-weight-regular); margin: 0 0 var(--es-spacing-5); }
+.es-body       { font-family: var(--es-font-family-base); font-size: var(--es-font-size-md);  line-height: 1.5;  font-weight: var(--es-font-weight-regular); margin: 0 0 var(--es-spacing-4); }
+.es-body-s     { font-family: var(--es-font-family-base); font-size: var(--es-font-size-sm);  line-height: 1.5;  font-weight: var(--es-font-weight-regular); margin: 0 0 var(--es-spacing-4); }
+.es-body-bold  { font-weight: var(--es-font-weight-bold); }
+.es-caption    { color: var(--es-color-text-secondary); }
+
+/* Links: GOV.UK-style yellow highlight on focus. */
+.es-link { color: var(--es-color-link-default); text-decoration: underline; text-decoration-thickness: max(1px, .0625rem); text-underline-offset: .15em; }
+.es-link:visited { color: var(--es-color-link-visited); }
+.es-link:hover { color: var(--es-color-link-hover); text-decoration-thickness: max(3px, .1875rem); }
+.es-link:focus-visible {
+  outline: 3px solid transparent; /* visible in forced-colours mode */
+  color: var(--es-color-link-focus-text);
+  background: var(--es-color-link-focus-bg);
+  box-shadow: 0 -2px var(--es-color-link-focus-bg), 0 4px var(--es-color-link-focus-text);
+  text-decoration: none;
+}

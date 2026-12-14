@@ -1,0 +1,45 @@
+---
+import '@fontsource/poppins/latin-400.css';
+import '@fontsource/poppins/latin-600.css';
+import '@fontsource/poppins/latin-700.css';
+import '@fontsource/poppins/latin-ext-400.css';
+import '@fontsource/poppins/latin-ext-600.css';
+import '@fontsource/poppins/latin-ext-700.css';
+import '@es/tokens/tokens.css';
+import '@es/frontend/es-frontend.css';
+import '../styles/site.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SideNav from '../components/SideNav.astro';
+import { LANGS, ROUTES, UI, type Lang, type PageId } from '../lib/i18n';
+
+interface Props { lang: Lang; page: PageId; title: string; description: string }
+const { lang, page, title, description } = Astro.props;
+const t = UI[lang];
+const fullTitle = page === 'home' ? `.ES ${t.serviceName}` : `${title} – .ES ${t.serviceName}`;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(ROUTES[page][l], Astro.site)} />)}
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 16'><rect width='4' height='4' fill='%23AD191B'/><rect y='4' width='4' height='8' fill='%23F9BC01'/><rect y='12' width='4' height='4' fill='%23AD191B'/></svg>" />
+  </head>
+  <body class="es-template">
+    <a href="#main" class="es-skip-link">{t.skip}</a>
+    <Header lang={lang} page={page} />
+    <div class="site-width">
+      <div class="site-grid">
+        <SideNav lang={lang} page={page} />
+        <main id="main" tabindex="-1" class="site-main">
+          <slot />
+        </main>
+      </div>
+    </div>
+    <Footer lang={lang} />
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "es-design-system",
+  "private": true,
+  "description": ".ES — design system exploration for Spain's central government (AGE)",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/tokens",
+    "packages/frontend",
+    "site"
+  ],
+  "scripts": {
+    "build": "npm run build -w @es/tokens && npm run build -w @es/frontend && npm run build -w site",
+    "dev": "npm run build -w @es/tokens && npm run build -w @es/frontend && npm run dev -w site",
+    "test": "playwright test",
+    "test:unit": "node --test packages/tokens/scripts/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0"
+  }
+}

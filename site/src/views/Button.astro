@@ -1,0 +1,90 @@
+---
+import Example from '../components/Example.astro';
+import { PENPOT_URL, type Lang } from '../lib/i18n';
+import { byName } from '../lib/tokens';
+import { copy, examples, buttonTokens } from '../content/button';
+import pkg from '@es/frontend/package.json';
+
+const { lang } = Astro.props as { lang: Lang };
+const c = copy[lang];
+const ex = examples(lang);
+// Fails the build if a token the Button relies on disappears from Penpot.
+const usedTokens = buttonTokens.map(byName);
+---
+<span class="es-caption es-body-s">.ES · v{pkg.version}</span>
+<h1 class="es-heading-xl">{c.h1}</h1>
+<p class="lead">{c.lead}</p>
+
+<Example lang={lang} id="primary" html={ex.primary} />
+
+<section aria-labelledby="when">
+  <div class="do-dont">
+    <div>
+      <h2 id="when" class="es-heading-m">{c.whenH}</h2>
+      <p class="es-body">{c.when}</p>
+    </div>
+    <div class="dont">
+      <h2 class="es-heading-m">{c.whenNotH}</h2>
+      <p class="es-body">{c.whenNot}</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="how">
+  <h2 id="how" class="es-heading-l">{c.howH}</h2>
+  <ul class="list">{c.how.map((x) => <li>{x}</li>)}</ul>
+
+  <h3 class="es-heading-m">{c.secondaryH}</h3>
+  <p class="es-body">{c.secondary}</p>
+  <Example lang={lang} id="secondary" html={ex.secondary} label={c.secondaryH} />
+
+  <h3 class="es-heading-m">{c.warningH}</h3>
+  <p class="es-body">{c.warning}</p>
+  <Example lang={lang} id="warning" html={ex.warning} label={c.warningH} />
+
+  <h3 class="es-heading-m">{c.startH}</h3>
+  <p class="es-body">{c.start}</p>
+  <Example lang={lang} id="start" html={ex.start} label={c.startH} />
+
+  <h3 class="es-heading-m">{c.inverseH}</h3>
+  <p class="es-body">{c.inverse}</p>
+  <Example lang={lang} id="inverse" html={ex.inverse} label={c.inverseH} inverse />
+
+  <h3 class="es-heading-m">{c.groupH}</h3>
+  <p class="es-body">{c.group}</p>
+  <Example lang={lang} id="group" html={ex.group} label={c.groupH} />
+  <p class="es-body">{c.groupLink}</p>
+  <Example lang={lang} id="group-link" html={ex.groupLink} label={c.groupH} />
+</section>
+
+<section aria-labelledby="disabled">
+  <h2 id="disabled" class="es-heading-l">{c.disabledH}</h2>
+  <p class="es-body inset">{c.disabled}</p>
+</section>
+
+<section aria-labelledby="a11y">
+  <h2 id="a11y" class="es-heading-l">{c.a11yH}</h2>
+  <ul class="list">{c.a11y.map((x) => <li>{x}</li>)}</ul>
+</section>
+
+<section aria-labelledby="length">
+  <h2 id="length" class="es-heading-l">{c.lengthH}</h2>
+  <p class="es-body">{c.length}</p>
+  <Example lang={lang} id="lengths" html={ex.lengths} label={c.lengthH} />
+</section>
+
+<section aria-labelledby="design">
+  <h2 id="design" class="es-heading-l">{c.designH}</h2>
+  <dl class="meta-list">
+    <dt>{c.version}</dt><dd>Button v{pkg.version} · @es/frontend</dd>
+    <dt>{c.penpot}</dt><dd><a class="es-link" href={PENPOT_URL}>{c.penpotLink}</a></dd>
+    <dt>{c.tested}</dt><dd>{c.testedText}</dd>
+    <dt>{c.research}</dt><dd>{c.researchText}</dd>
+  </dl>
+  <details>
+    <summary class="es-link" style="cursor:pointer">{c.tokens} ({usedTokens.length})</summary>
+    <ul class="list" style="margin-top: var(--es-spacing-3)">
+      {usedTokens.map((t) => <li><code>{t.cssVar}</code> → <code>{t.value}</code></li>)}
+    </ul>
+  </details>
+</section>

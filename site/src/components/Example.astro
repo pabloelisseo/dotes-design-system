@@ -1,0 +1,33 @@
+---
+// Renders a live example from real @es/frontend markup, plus the same markup as code.
+import { UI, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; html: string; label?: string; inverse?: boolean; id: string }
+const { lang, html, label, inverse = false, id } = Astro.props;
+const t = UI[lang];
+const code = html.trim();
+---
+<figure class="example">
+  <div class:list={['example__preview', { 'es-surface-inverse': inverse }]} role="group" aria-label={`${t.example}${label ? `: ${label}` : ''}`}>
+    <Fragment set:html={code} />
+  </div>
+  <figcaption class="example__code">
+    <div class="example__bar">
+      <span id={`${id}-label`}>{t.code}</span>
+      <button type="button" class="example__copy" data-copy={`${id}-code`} data-done={t.copied}>{t.copy}</button>
+    </div>
+    <pre tabindex="0" aria-labelledby={`${id}-label`}><code id={`${id}-code`}>{code}</code></pre>
+  </figcaption>
+</figure>
+<script>
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    btn.addEventListener('click', async () => {
+      const code = document.getElementById(btn.dataset.copy!)?.textContent ?? '';
+      try {
+        await navigator.clipboard.writeText(code);
+        const label = btn.textContent;
+        btn.textContent = btn.dataset.done!;
+        setTimeout(() => (btn.textContent = label), 2000);
+      } catch { /* clipboard blocked: code is still selectable */ }
+    });
+  }
+</script>

@@ -1,0 +1,22 @@
+{
+  "name": "@es/frontend",
+  "version": "0.1.0",
+  "description": ".ES components in HTML and CSS. Works without JavaScript.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "exports": {
+    "./es-frontend.css": "./dist/es-frontend.css",
+    "./components/*": "./src/components/*",
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "@es/tokens": "^0.1.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  }
+}

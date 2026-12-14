@@ -1,0 +1,23 @@
+---
+import { UI, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+const hrefs = ['#', 'https://github.com/', '#'];
+---
+<footer class="es-footer">
+  <div class="site-width">
+    <ul class="es-footer__links">
+      {t.footerLinks.map((label, i) => <li><a class="es-link" href={hrefs[i]}>{label}</a></li>)}
+    </ul>
+    <hr class="es-footer__divider" />
+    <div class="es-footer__bottom">
+      <span class="es-lockup">
+        <img class="es-lockup__escudo" src="/escudo.svg" alt="" width="64" height="85" />
+        <span class="es-lockup__wordmark">GOBIERNO<br />DE ESPAÑA</span>
+      </span>
+      <!-- Slot: each body writes its own reuse conditions (Ley 37/2007). -->
+      <p class="es-footer__legal">{t.legal}</p>
+    </div>
+  </div>
+</footer>

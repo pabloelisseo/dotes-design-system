@@ -57,15 +57,25 @@ test.describe('Select', () => {
     expect(await page.locator('#select-province').evaluate((n) => getComputedStyle(n).appearance)).toBe('auto');
   });
 
+  test('clicking the label focuses the select', async ({ page }) => {
+    await page.goto(PAGES[1]);
+    await page.locator('label[for="select-province"]').click();
+    await expect(page.locator('#select-province')).toBeFocused();
+  });
+
+  // Reach the select by keyboard, not by clicking its label: on Linux and Windows a label click
+  // also opens the native picker, and the next Tab then only closes it.
   test('keyboard: Tab reaches it and the value can be chosen natively', async ({ page, isMobile }) => {
     test.skip(isMobile, 'keyboard test');
     await page.goto(PAGES[1]);
-    await page.locator('label[for="select-province"]').click();
     const el = page.locator('#select-province');
+    const copy = page.locator('.example__copy').first();
+    await copy.focus();
+    await page.keyboard.press('Shift+Tab');
     await expect(el).toBeFocused();
     await el.selectOption('28');
     await expect(el).toHaveValue('28');
     await page.keyboard.press('Tab');
-    await expect(page.locator(':focus')).toHaveClass(/example__copy/);
+    await expect(copy).toBeFocused();
   });
 });

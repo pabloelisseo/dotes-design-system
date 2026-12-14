@@ -1,28 +1,36 @@
 ---
 import Base from '../layouts/Base.astro';
 import Home from '../views/Home.astro';
-import { meta as homeMeta } from '../content/home';
 import Color from '../views/Color.astro';
-import { meta as colorMeta } from '../content/color';
 import Button from '../views/Button.astro';
+import ComponentDoc from '../views/ComponentDoc.astro';
+import { meta as homeMeta } from '../content/home';
+import { meta as colorMeta } from '../content/color';
 import { meta as buttonMeta } from '../content/button';
-import { LANGS, ROUTES, type Lang, type PageId } from '../lib/i18n';
+import { LANGS, type Lang } from '../lib/i18n';
+import { ALL_ROUTES } from '../lib/routes';
+import { COMPONENTS } from '../lib/components';
 
 export function getStaticPaths() {
-  return (Object.keys(ROUTES) as PageId[]).flatMap((page) =>
+  return Object.keys(ALL_ROUTES).flatMap((page) =>
     LANGS.map((lang) => {
-      const path = ROUTES[page][lang].replace(/^\/|\/$/g, '');
+      const path = ALL_ROUTES[page][lang].replace(/^\/|\/$/g, '');
       return { params: { path: path || undefined }, props: { page, lang } };
     }),
   );
 }
 
-const { page, lang } = Astro.props as { page: PageId; lang: Lang };
-const views = { home: Home, color: Color, button: Button };
-const metas = { home: homeMeta, color: colorMeta, button: buttonMeta };
-const View = views[page];
-const m = metas[page][lang];
+const { page, lang } = Astro.props as { page: string; lang: Lang };
+const handWritten = {
+  home: { View: Home, meta: homeMeta },
+  color: { View: Color, meta: colorMeta },
+  button: { View: Button, meta: buttonMeta },
+} as const;
+const doc = COMPONENTS.find((c) => c.id === page);
+const hw = handWritten[page as keyof typeof handWritten];
+const title = doc ? doc.name[lang] : hw.meta[lang].title;
+const description = doc ? doc.description[lang] : hw.meta[lang].description;
 ---
-<Base lang={lang} page={page} title={m.title} description={m.description}>
-  <View lang={lang} />
+<Base lang={lang} page={page} title={title} description={description}>
+  {doc ? <ComponentDoc lang={lang} doc={doc} /> : <hw.View lang={lang} />}
 </Base>

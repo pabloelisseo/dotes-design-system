@@ -1,21 +1,22 @@
 ---
-import { ROUTES, UI, type Lang, type PageId } from '../lib/i18n';
-interface Props { lang: Lang; page: PageId }
+import { UI, type Lang } from '../lib/i18n';
+import { ALL_ROUTES, componentNav } from '../lib/routes';
+interface Props { lang: Lang; page: string }
 const { lang, page } = Astro.props;
 const t = UI[lang];
-const groups: { label: string; items: PageId[] }[] = [
-  { label: t.navGroups.styles, items: ['color'] },
-  { label: t.navGroups.components, items: ['button'] },
+const groups = [
+  { label: t.navGroups.styles, items: [{ id: 'color', name: t.nav.color }] },
+  { label: t.navGroups.components, items: componentNav(lang, t.nav.button) },
 ];
 ---
 <nav class="side-nav" aria-label={t.mainNav}>
-  <a class:list={['es-link', 'side-nav__home']} href={ROUTES.home[lang]} aria-current={page === 'home' ? 'page' : undefined}>{t.nav.home}</a>
+  <a class:list={['es-link', 'side-nav__home']} href={ALL_ROUTES.home[lang]} aria-current={page === 'home' ? 'page' : undefined}>{t.nav.home}</a>
   {groups.map((g) => (
     <>
       <h2 class="side-nav__heading">{g.label}</h2>
       <ul>
-        {g.items.map((id) => (
-          <li><a class="es-link" href={ROUTES[id][lang]} aria-current={page === id ? 'page' : undefined}>{t.nav[id]}</a></li>
+        {g.items.map((item) => (
+          <li><a class="es-link" href={ALL_ROUTES[item.id][lang]} aria-current={page === item.id ? 'page' : undefined}>{item.name}</a></li>
         ))}
       </ul>
     </>

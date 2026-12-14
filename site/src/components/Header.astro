@@ -1,12 +1,13 @@
 ---
-import { LANGS, LANG_NAMES, ROUTES, UI, type Lang, type PageId } from '../lib/i18n';
-interface Props { lang: Lang; page: PageId }
+import { LANGS, LANG_NAMES, UI, type Lang } from '../lib/i18n';
+import { ALL_ROUTES } from '../lib/routes';
+interface Props { lang: Lang; page: string }
 const { lang, page } = Astro.props;
 const t = UI[lang];
 ---
 <header class="es-header">
   <div class="es-header__top site-width">
-    <a class="es-header__identity" href={ROUTES.home[lang]}>
+    <a class="es-header__identity" href={ALL_ROUTES.home[lang]}>
       <span class="es-lockup">
         <img class="es-lockup__escudo" src="/escudo.svg" alt="" width="64" height="85" />
         <span class="es-lockup__wordmark">GOBIERNO<br />DE ESPAÑA</span>
@@ -20,7 +21,7 @@ const t = UI[lang];
           <li>
             {l === lang
               ? <span class="es-header__lang-current" lang={l} aria-current="true">{LANG_NAMES[l]}</span>
-              : <a class="es-link" href={ROUTES[page][l]} hreflang={l} lang={l}>{LANG_NAMES[l]}</a>}
+              : <a class="es-link" href={ALL_ROUTES[page][l]} hreflang={l} lang={l}>{LANG_NAMES[l]}</a>}
           </li>
         ))}
       </ul>

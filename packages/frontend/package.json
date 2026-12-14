@@ -11,7 +11,8 @@
   "exports": {
     "./es-frontend.css": "./dist/es-frontend.css",
     "./components/*": "./src/components/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./es-frontend.js": "./dist/es-frontend.js"
   },
   "peerDependencies": {
     "@es/tokens": "^0.1.0"

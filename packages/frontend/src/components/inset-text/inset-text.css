@@ -1,0 +1,17 @@
+/*
+ * Inset text v0.1.0 — mirrors "Inset text" in Penpot.
+ * 4px grey accent on the left, 16px gap, 8px vertical padding.
+ */
+.es-inset-text {
+  box-sizing: border-box;
+  max-width: 40em;
+  margin: var(--es-spacing-5) 0;
+  padding: var(--es-spacing-2) 0 var(--es-spacing-2) var(--es-spacing-4);
+  border-left: var(--es-accent-border-width) solid var(--es-color-border-subtle);
+  color: var(--es-color-text-primary);
+  font-family: var(--es-font-family-base);
+  font-size: var(--es-font-size-md);
+  line-height: 1.5;
+}
+.es-inset-text > :first-child { margin-top: 0; }
+.es-inset-text > :last-child { margin-bottom: 0; }

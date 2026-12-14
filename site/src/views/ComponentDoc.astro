@@ -1,0 +1,56 @@
+---
+import Example from '../components/Example.astro';
+import { PENPOT_URL, type Lang } from '../lib/i18n';
+import { byName } from '../lib/tokens';
+import type { ComponentDoc } from '../lib/components';
+
+interface Props { lang: Lang; doc: ComponentDoc }
+const { lang, doc } = Astro.props;
+const usedTokens = doc.tokens.map(byName); // throws at build time if a token is gone
+const L = {
+  es: { designH: 'Diseño y versión', version: 'Versión', penpot: 'Componente en Penpot', tokens: 'Tokens que usa', tested: 'Pruebas', testedText: 'axe en cada página y pruebas del componente en CI', research: 'Investigación con usuarios', researchText: 'Pendiente. No lo trates como estable hasta entonces.' },
+  en: { designH: 'Design and version', version: 'Version', penpot: 'Penpot component', tokens: 'Tokens used', tested: 'Tests', testedText: 'axe on every page and component tests in CI', research: 'User research', researchText: 'Pending. Do not treat it as stable until then.' },
+  ca: { designH: 'Disseny i versió', version: 'Versió', penpot: 'Component a Penpot', tokens: 'Tokens que fa servir', tested: 'Proves', testedText: 'axe a cada pàgina i proves del component a la CI', research: 'Recerca amb usuaris', researchText: 'Pendent. No el consideris estable fins aleshores.' },
+}[lang];
+const blocks = doc.body[lang];
+---
+<span class="es-caption es-body-s">.ES · v{doc.version}</span>
+<h1 class="es-heading-xl">{doc.name[lang]}</h1>
+<p class="lead">{doc.description[lang]}</p>
+
+{blocks.map((b) => {
+  switch (b.type) {
+    case 'h2': return <h2 class="es-heading-l" id={b.id}>{b.text}</h2>;
+    case 'h3': return <h3 class="es-heading-m">{b.text}</h3>;
+    case 'p': return <p class="es-body">{b.text}</p>;
+    case 'html': return <p class="es-body" set:html={b.html} />;
+    case 'list': return <ul class="list">{b.items.map((x) => <li>{x}</li>)}</ul>;
+    case 'inset': return <p class="es-body inset">{b.text}</p>;
+    case 'example': return <Example lang={lang} id={b.id} html={b.html} label={b.label} inverse={b.inverse} />;
+    case 'code': return <div class="example"><pre tabindex="0" aria-label={b.label}><code>{b.code}</code></pre></div>;
+    case 'dodont': return (
+      <div class="do-dont">
+        <div><h2 class="es-heading-m">{b.do.title}</h2><p class="es-body">{b.do.text}</p></div>
+        <div class="dont"><h2 class="es-heading-m">{b.dont.title}</h2><p class="es-body">{b.dont.text}</p></div>
+      </div>
+    );
+  }
+})}
+
+<section>
+  <h2 class="es-heading-l">{L.designH}</h2>
+  <dl class="meta-list">
+    <dt>{L.version}</dt><dd>{doc.name.en} v{doc.version} · @es/frontend</dd>
+    <dt>{L.penpot}</dt><dd><a class="es-link" href={PENPOT_URL}>{doc.penpot.join(', ')}</a></dd>
+    <dt>{L.tested}</dt><dd>{L.testedText}</dd>
+    <dt>{L.research}</dt><dd>{L.researchText}</dd>
+  </dl>
+  {usedTokens.length > 0 && (
+    <details>
+      <summary class="es-link" style="cursor:pointer">{L.tokens} ({usedTokens.length})</summary>
+      <ul class="list" style="margin-top: var(--es-spacing-3)">
+        {usedTokens.map((t) => <li><code>{t.cssVar}</code> → <code>{t.value}</code></li>)}
+      </ul>
+    </details>
+  )}
+</section>

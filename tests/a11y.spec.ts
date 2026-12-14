@@ -1,13 +1,24 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { readdirSync, statSync, existsSync } from 'node:fs';
+import { join, relative } from 'node:path';
 
-const PAGES = [
-  '/', '/en/', '/ca/',
-  '/estilos/color/', '/en/styles/colour/', '/ca/estils/color/',
-  '/componentes/boton/', '/en/components/button/', '/ca/components/boto/',
-];
+// Every page in the built site (npm run build). Falls back to the core pages.
+function builtPages(dir = 'site/dist'): string[] {
+  if (!existsSync(dir)) return ['/', '/en/', '/ca/'];
+  const out: string[] = [];
+  const walk = (d: string) => {
+    for (const f of readdirSync(d)) {
+      const p = join(d, f);
+      if (statSync(p).isDirectory()) walk(p);
+      else if (f === 'index.html') out.push('/' + relative('site/dist', d).split('\\').join('/') + (d === 'site/dist' ? '' : '/'));
+    }
+  };
+  walk(dir);
+  return out.map((p) => p.replace(/^\/\/$/, '/')).sort();
+}
 
-for (const path of PAGES) {
+for (const path of builtPages()) {
   test(`axe: ${path} has no WCAG 2.1 A/AA violations`, async ({ page }) => {
     await page.goto(path);
     const results = await new AxeBuilder({ page })

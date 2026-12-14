@@ -2,7 +2,7 @@
  * .ES Frontend
  * Load @es/tokens/tokens.css first, then this file.
  * Every class is prefixed with "es-" so it can live next to other CSS.
+ * Components (src/components/<id>/<id>.css) are appended by the build.
  */
 @import "./core/typography.css";
 @import "./core/focus.css";
-@import "./components/button/button.css";

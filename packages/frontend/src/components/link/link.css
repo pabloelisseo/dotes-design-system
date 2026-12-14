@@ -1,0 +1,42 @@
+/*
+ * Link v0.1.0 — mirrors "Link" in Penpot
+ * (State: Default | Hover | Visited | Focus).
+ *
+ * Links take the size and weight of the text around them.
+ * Focus: yellow highlight with dark text. Penpot keeps the plain underline in
+ * the Focus state; we draw it as a 4px dark bar under the highlight instead,
+ * because yellow on white alone is too faint to show where focus is.
+ */
+.es-link {
+  color: var(--es-color-link-default);
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, .0625rem);
+  text-underline-offset: .15em;
+}
+.es-link:visited { color: var(--es-color-link-visited); }
+.es-link:hover { color: var(--es-color-link-hover); }
+.es-link:active,
+.es-link:focus-visible {
+  outline: var(--es-focus-ring-width) solid transparent; /* shows in forced-colours mode */
+  color: var(--es-color-link-focus-text);
+  background-color: var(--es-color-link-focus-bg);
+  box-shadow: 0 -2px var(--es-color-link-focus-bg), 0 var(--es-border-width-thick) var(--es-color-link-focus-text);
+  text-decoration: none;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.es-link:focus:not(:focus-visible):not(:active) { outline: none; }
+
+/* For links where "already visited" means nothing, such as navigation. */
+.es-link--no-visited-state:visited { color: var(--es-color-link-default); }
+.es-link--no-visited-state:hover { color: var(--es-color-link-hover); }
+
+/* On dark surfaces (.es-surface-inverse). Not in Penpot: there is no inverse
+ * link colour token, so it uses the inverse text colour for every state and
+ * a thicker underline on hover. Focus stays yellow with dark text. */
+.es-link--inverse:link,
+.es-link--inverse:visited,
+.es-link--inverse:hover { color: var(--es-color-text-inverse); }
+.es-link--inverse:hover { text-decoration-thickness: max(3px, .1875rem); }
+.es-link--inverse:active,
+.es-link--inverse:focus-visible { color: var(--es-color-link-focus-text); }

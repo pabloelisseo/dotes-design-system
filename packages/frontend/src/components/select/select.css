@@ -1,0 +1,55 @@
+/*
+ * Select v0.1.0 — mirrors "Select" in Penpot (State: Default | Focus | Error).
+ * A native <select> with the Text input box (48px, 2px border, square corners)
+ * and Penpot's "Icon / Chevron down": 14px wide, 2px stroke, 12px from the right
+ * edge, drawn with two gradients in currentColor so it follows the text colour.
+ * Penpot draws it 280px wide: that is the minimum width here.
+ * In forced-colours mode gradients are removed, so the native arrow comes back.
+ */
+.es-select {
+  --_chevron: 14px;
+  --_arm: calc(var(--_chevron) / 2);
+  --_stroke: 1px; /* half of the 2px chevron stroke */
+
+  box-sizing: border-box;
+  min-width: 280px;
+  max-width: 100%;
+  margin: 0;
+  padding: calc(var(--es-spacing-3) - var(--es-input-border-width));
+  padding-right: calc(var(--es-spacing-3) + var(--_chevron) + var(--es-spacing-3) - var(--es-input-border-width));
+  border: var(--es-input-border-width) solid var(--es-color-border-input);
+  border-radius: var(--es-radius-none);
+  background-color: var(--es-color-surface-default);
+  background-image:
+    linear-gradient(to top right, transparent calc(50% - var(--_stroke)), currentColor calc(50% - var(--_stroke)) calc(50% + var(--_stroke)), transparent calc(50% + var(--_stroke))),
+    linear-gradient(to top left, transparent calc(50% - var(--_stroke)), currentColor calc(50% - var(--_stroke)) calc(50% + var(--_stroke)), transparent calc(50% + var(--_stroke)));
+  background-size: var(--_arm) var(--_arm);
+  background-position:
+    right calc(var(--es-spacing-3) - var(--es-input-border-width) + var(--_arm)) center,
+    right calc(var(--es-spacing-3) - var(--es-input-border-width)) center;
+  background-repeat: no-repeat;
+  color: var(--es-color-text-primary);
+  font-family: var(--es-font-family-base);
+  font-size: var(--es-font-size-md);
+  font-weight: var(--es-font-weight-regular);
+  line-height: 1.5;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.es-select:focus { outline: none; }
+.es-select:focus-visible {
+  outline: var(--es-focus-ring-width) solid var(--es-focus-ring-color, var(--es-color-focus-ring));
+  outline-offset: 0;
+}
+
+.es-select--error { border-color: var(--es-color-feedback-error); }
+
+@media (forced-colors: active) {
+  .es-select {
+    -webkit-appearance: auto;
+    appearance: auto;
+    padding-right: calc(var(--es-spacing-3) - var(--es-input-border-width));
+  }
+  .es-select:focus-visible { outline-color: Highlight; }
+}

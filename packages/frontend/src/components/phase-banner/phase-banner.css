@@ -1,0 +1,27 @@
+/*
+ * Phase banner v0.1.0 — mirrors "Phase banner" in Penpot.
+ * A Tag (Default) and a 14px message, 12px apart, 10px above and below.
+ * The 10px padding has no token in Penpot, so it is a raw value here.
+ * Place it inside your page width container, straight after the header.
+ */
+.es-phase-banner {
+  padding: 10px 0;
+  color: var(--es-color-text-primary);
+  font-family: var(--es-font-family-base);
+}
+.es-phase-banner__content {
+  display: flex;
+  align-items: center;
+  gap: var(--es-spacing-3);
+  margin: 0;
+}
+.es-phase-banner__tag { flex: none; }
+.es-phase-banner__text {
+  font-size: var(--es-font-size-sm);
+  font-weight: var(--es-font-weight-regular);
+  line-height: 1.5;
+}
+/* When the message wraps, keep the tag next to its first line. */
+@media (max-width: 40em) {
+  .es-phase-banner__content { align-items: flex-start; }
+}

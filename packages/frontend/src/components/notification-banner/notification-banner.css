@@ -1,0 +1,61 @@
+/*
+ * Notification banner v0.1.0 — mirrors "Notification banner" in Penpot
+ * (Type: Info | Success).
+ *
+ * Penpot draws a 4px inner stroke in the accent colour and places all text
+ * 20px from the outer edge. Here the stroke is a border, so the padding
+ * inside it is 20 - 4 = 16px on the sides and bottom, 4px above the title.
+ * The 20px above the body content has no token in Penpot (raw value).
+ */
+.es-notification-banner {
+  --_accent: var(--es-color-feedback-info);
+
+  display: block;
+  box-sizing: border-box;
+  margin: 0 0 var(--es-spacing-6);
+  border: var(--es-accent-border-width) solid var(--_accent);
+  background: var(--_accent);
+  color: var(--es-color-text-primary);
+  font-family: var(--es-font-family-base);
+  font-size: var(--es-font-size-md);
+  line-height: 1.5;
+}
+
+.es-notification-banner--success { --_accent: var(--es-color-feedback-success); }
+
+/* Only focused by script (Success), so :focus rather than :focus-visible. */
+.es-notification-banner:focus {
+  outline: var(--es-focus-ring-width) solid var(--es-color-focus-ring);
+  outline-offset: var(--es-border-width-default);
+  box-shadow: 0 0 0 var(--es-border-width-default) var(--es-color-focus-gap);
+}
+
+.es-notification-banner__header {
+  padding: var(--es-spacing-1) var(--es-spacing-4) var(--es-spacing-2);
+}
+
+.es-notification-banner__title {
+  margin: 0;
+  color: var(--es-color-text-inverse);
+  font-size: var(--es-font-size-md);
+  font-weight: var(--es-font-weight-bold);
+  line-height: 1.5;
+}
+
+.es-notification-banner__content {
+  padding: 20px var(--es-spacing-4) var(--es-spacing-4);
+  background: var(--es-color-surface-default);
+}
+.es-notification-banner__content > * { margin-top: 0; margin-bottom: var(--es-spacing-2); }
+.es-notification-banner__content > :last-child { margin-bottom: 0; }
+
+.es-notification-banner__heading {
+  font-size: var(--es-font-size-lg);
+  font-weight: var(--es-font-weight-bold);
+  line-height: 1.4;
+}
+
+@media (forced-colors: active) {
+  .es-notification-banner__header { border-bottom: var(--es-border-width-thin) solid CanvasText; }
+  .es-notification-banner:focus { outline-color: Highlight; }
+}

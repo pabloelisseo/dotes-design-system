@@ -1,0 +1,40 @@
+/*
+ * Text input v0.1.0 — mirrors "Text input" in Penpot (State: Default | Focus | Error).
+ * 48px tall: 2px input border + 10px padding + 24px line. Square corners.
+ * Focus: 3px focus ring outside the 2px border. Error: red border, used inside
+ * .es-form-group--error (red accent bar + "Error:" message).
+ * Penpot draws it 400px wide; here it fills its container unless a width
+ * modifier is used.
+ */
+.es-input {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: calc(var(--es-spacing-3) - var(--es-input-border-width));
+  border: var(--es-input-border-width) solid var(--es-color-border-input);
+  border-radius: var(--es-radius-none);
+  background: var(--es-color-surface-default);
+  color: var(--es-color-text-primary);
+  font-family: var(--es-font-family-base);
+  font-size: var(--es-font-size-md);
+  font-weight: var(--es-font-weight-regular);
+  line-height: 1.5;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.es-input:focus { outline: none; }
+.es-input:focus-visible {
+  outline: var(--es-focus-ring-width) solid var(--es-focus-ring-color, var(--es-color-focus-ring));
+  outline-offset: 0;
+}
+
+.es-input--error { border-color: var(--es-color-feedback-error); }
+
+/* Widths for answers of a known length (characters + padding). */
+.es-input--width-20 { max-width: calc(20ch + 2 * var(--es-spacing-3)); }
+.es-input--width-10 { max-width: calc(10ch + 2 * var(--es-spacing-3)); }
+.es-input--width-5 { max-width: calc(5ch + 2 * var(--es-spacing-3)); }
+
+@media (forced-colors: active) {
+  .es-input:focus-visible { outline-color: Highlight; }
+}

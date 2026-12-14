@@ -1,0 +1,105 @@
+/*
+ * Footer v0.1.0 — mirrors "Footer" in Penpot.
+ * Subtle grey background, 40px × 32px padding, three rows 24px apart:
+ * links (14px, primary text colour, 24px apart), a 1px divider, and the
+ * lockup (Escudo 64×85 + "GOBIERNO / DE ESPAÑA") with the legal text slot
+ * (14px, secondary text colour) on the right.
+ *
+ * Raw values (no token in Penpot): 40px vertical padding, 1280px max width,
+ * the 64×85 escudo.
+ */
+.es-footer {
+  container-type: inline-size;
+  padding: 40px 0;
+  background-color: var(--es-color-surface-subtle);
+  color: var(--es-color-text-primary);
+  font-family: var(--es-font-family-base);
+  font-size: var(--es-font-size-sm);
+  line-height: 1.5;
+}
+
+.es-footer__container {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--es-spacing-5);
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: var(--es-spacing-6);
+}
+
+.es-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--es-spacing-2) var(--es-spacing-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.es-footer__link {
+  color: var(--es-color-text-primary);
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, .0625rem);
+  text-underline-offset: .15em;
+}
+.es-footer__link:link,
+.es-footer__link:visited,
+.es-footer__link:hover { color: var(--es-color-text-primary); }
+.es-footer__link:hover { text-decoration-thickness: max(2px, .125rem); }
+.es-footer__link:focus-visible {
+  outline: var(--es-focus-ring-width) solid transparent;
+  color: var(--es-color-link-focus-text);
+  background-color: var(--es-color-link-focus-bg);
+  box-shadow: 0 -2px var(--es-color-link-focus-bg), 0 var(--es-border-width-thick) var(--es-color-link-focus-text);
+  text-decoration: none;
+}
+
+.es-footer__divider {
+  height: var(--es-border-width-thin);
+  margin: 0;
+  border: 0;
+  background-color: var(--es-color-border-subtle);
+}
+
+.es-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--es-spacing-5);
+}
+
+.es-footer__lockup {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--es-spacing-3);
+}
+.es-footer__escudo {
+  display: block;
+  flex: none;
+  width: 64px;
+  height: 85px;
+}
+.es-footer__wordmark {
+  font-size: var(--es-font-size-md);
+  font-weight: var(--es-font-weight-bold);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* Slot: each body writes its own terms of use and reuse here. */
+.es-footer__legal {
+  max-width: 40em;
+  margin: 0;
+  color: var(--es-color-text-secondary);
+}
+
+@container (max-width: 640px) {
+  .es-footer__container { padding-inline: var(--es-spacing-4); }
+}
+
+@media (forced-colors: active) {
+  .es-footer__divider { background-color: CanvasText; }
+}

@@ -1,0 +1,39 @@
+/*
+ * Warning text v0.1.0 — mirrors "Warning text" in Penpot.
+ * 36px dark circle with a white "!", 16px gap, bold body text.
+ * The icon size (36px) and its full radius have no token in Penpot.
+ */
+.es-warning-text {
+  display: flex;
+  align-items: center;
+  gap: var(--es-spacing-4);
+  max-width: 40em;
+  margin: 0 0 var(--es-spacing-6);
+  color: var(--es-color-text-primary);
+  font-family: var(--es-font-family-base);
+  font-size: var(--es-font-size-md);
+  line-height: 1.5;
+}
+
+.es-warning-text__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--es-color-text-primary);
+  color: var(--es-color-text-inverse);
+  font-size: var(--es-font-size-lg);
+  font-weight: var(--es-font-weight-bold);
+  line-height: 1.4;
+  user-select: none;
+}
+
+.es-warning-text__text { font-weight: var(--es-font-weight-bold); }
+
+@media (forced-colors: active) {
+  .es-warning-text__icon { border: var(--es-border-width-default) solid CanvasText; color: CanvasText; }
+}

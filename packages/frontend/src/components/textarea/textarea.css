@@ -1,0 +1,37 @@
+/*
+ * Textarea v0.1.0 — mirrors "Textarea" in Penpot (State: Default | Focus | Error).
+ * Same box as Text input: 2px input border, 12px inner spacing, square corners.
+ * Height comes from the rows attribute (Penpot draws it 128px tall, about 5 rows).
+ * Focus: 3px focus ring outside the border. Error: red border, used inside
+ * .es-form-group--error.
+ */
+.es-textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: var(--es-spacing-7);
+  margin: 0;
+  padding: calc(var(--es-spacing-3) - var(--es-input-border-width));
+  border: var(--es-input-border-width) solid var(--es-color-border-input);
+  border-radius: var(--es-radius-none);
+  background: var(--es-color-surface-default);
+  color: var(--es-color-text-primary);
+  font-family: var(--es-font-family-base);
+  font-size: var(--es-font-size-md);
+  font-weight: var(--es-font-weight-regular);
+  line-height: 1.5;
+  resize: vertical;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.es-textarea:focus { outline: none; }
+.es-textarea:focus-visible {
+  outline: var(--es-focus-ring-width) solid var(--es-focus-ring-color, var(--es-color-focus-ring));
+  outline-offset: 0;
+}
+
+.es-textarea--error { border-color: var(--es-color-feedback-error); }
+
+@media (forced-colors: active) {
+  .es-textarea:focus-visible { outline-color: Highlight; }
+}

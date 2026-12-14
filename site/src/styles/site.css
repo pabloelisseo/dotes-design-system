@@ -1,6 +1,5 @@
-/* Site-only styles. Header, footer, skip link and phase banner are drawn from
- * the Penpot components of the same name; they move into @es/frontend when
- * those components are built (after Button). */
+/* Site-only styles. The shell (skip link, header, phase banner, footer) uses
+ * the @es/frontend components; only the docs layout lives here. */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: var(--es-spacing-5); }
 body { margin: 0; }
@@ -9,52 +8,22 @@ img { max-width: 100%; }
 .site-width { max-width: 1280px; margin-inline: auto; padding-inline: var(--es-spacing-6); }
 @media (max-width: 40em) { .site-width { padding-inline: var(--es-spacing-4); } }
 
-/* Skip link */
-.es-skip-link {
-  position: absolute; left: -9999px; top: 0;
-  padding: var(--es-spacing-2) var(--es-spacing-4);
-  background: var(--es-color-link-focus-bg); color: var(--es-color-link-focus-text);
-  font-weight: var(--es-font-weight-bold); text-decoration: underline;
-}
-.es-skip-link:focus { position: static; display: block; outline: var(--es-focus-ring-width) solid var(--es-color-focus-ring); outline-offset: 0; }
-
-/* Header */
-.es-header { background: var(--es-color-surface-default); }
-.es-header__top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--es-spacing-5); padding-block: var(--es-spacing-4) 0; }
-.es-header__identity { display: flex; align-items: center; gap: var(--es-spacing-5); color: var(--es-color-text-primary); text-decoration: none; }
-.es-header__identity:focus-visible { outline: var(--es-focus-ring-width) solid var(--es-color-focus-ring); outline-offset: 4px; }
-.es-header__identity:hover .es-header__service { text-decoration: underline; text-decoration-thickness: 2px; }
-.es-header__service { font-size: var(--es-font-size-lg); line-height: 1.4; font-weight: var(--es-font-weight-bold); }
-.es-header__langs ul { display: flex; gap: var(--es-spacing-4); list-style: none; margin: 0; padding: 0; }
-.es-header__lang-current { font-weight: var(--es-font-weight-bold); }
-.es-header__accent { height: var(--es-border-width-thick); background: var(--es-color-action-primary-bg); margin-top: 0; }
-
-.es-lockup { display: inline-flex; align-items: center; gap: var(--es-spacing-3); }
-.es-lockup__escudo { width: 64px; height: 85px; flex: none; }
-.es-lockup__wordmark { font-weight: var(--es-font-weight-bold); line-height: 1.5; color: var(--es-color-text-primary); }
-
-/* Flag separator: 4 × 48, red / yellow / red at 1:2:1, square ends. */
-.es-flag {
-  width: 4px; height: 48px; flex: none;
-  background: linear-gradient(var(--es-color-red-700) 0 25%, var(--es-color-yellow-flag) 25% 75%, var(--es-color-red-700) 75%);
-}
-@media (forced-colors: active) { .es-flag { forced-color-adjust: none; } }
-@media (max-width: 40em) {
-  .es-header__identity { flex-wrap: wrap; gap: var(--es-spacing-3); }
-  .es-header__identity .es-flag { display: none; }
-  .es-header__service { flex-basis: 100%; }
-}
-
-/* Phase banner */
-.phase-banner { margin: 0; display: flex; gap: var(--es-spacing-3); align-items: baseline; padding-block: var(--es-spacing-3); border-bottom: var(--es-border-width-thin) solid var(--es-color-border-subtle); font-size: var(--es-font-size-sm); }
-.tag { display: inline-block; padding: 2px var(--es-spacing-2); background: var(--es-color-feedback-info-bg); color: var(--es-color-action-primary-bg-hover); font-weight: var(--es-font-weight-bold); font-size: var(--es-font-size-sm); line-height: 1.5; }
-
 /* Layout */
 .site-grid { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--es-spacing-7); padding-block: var(--es-spacing-6) var(--es-spacing-8); }
-@media (max-width: 48em) { .site-grid { grid-template-columns: 1fr; gap: var(--es-spacing-5); } }
+@media (max-width: 48em) { .site-grid { grid-template-columns: minmax(0, 1fr); gap: var(--es-spacing-5); } }
 .site-main { max-width: 760px; }
 .site-main:focus { outline: none; }
 
+.side-nav__toggle { display: none; }
+@media (max-width: 48em) {
+  .side-nav { border-block: var(--es-border-width-thin) solid var(--es-color-border-subtle); }
+  .side-nav__toggle {
+    display: list-item; padding: var(--es-spacing-3) 0; cursor: pointer;
+    font-weight: var(--es-font-weight-bold); color: var(--es-color-link-default);
+  }
+  .side-nav__toggle:focus-visible { outline: 3px solid transparent; background: var(--es-color-link-focus-bg); color: var(--es-color-link-focus-text); box-shadow: 0 4px var(--es-color-link-focus-text); }
+  .side-nav__disclosure[open] > .side-nav__toggle { margin-bottom: var(--es-spacing-3); }
+}
 .side-nav ul { list-style: none; margin: 0 0 var(--es-spacing-5); padding: 0; }
 .side-nav li { margin-bottom: var(--es-spacing-2); }
 .side-nav__home { display: inline-block; margin-bottom: var(--es-spacing-5); }
@@ -111,13 +80,6 @@ img { max-width: 100%; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--es-spacing-5); list-style: none; padding: 0; margin: 0 0 var(--es-spacing-6); }
 .cards li { border-top: var(--es-border-width-thick) solid var(--es-color-action-primary-bg); padding-top: var(--es-spacing-3); }
 
-/* Footer */
-.es-footer { background: var(--es-color-surface-subtle); padding-block: 40px; font-size: var(--es-font-size-sm); }
-.es-footer__links { display: flex; flex-wrap: wrap; gap: var(--es-spacing-2) var(--es-spacing-5); list-style: none; margin: 0; padding: 0; }
-.es-footer__links .es-link:not(:focus-visible) { color: var(--es-color-text-primary); }
-.es-footer__divider { border: 0; height: 1px; background: var(--es-color-border-subtle); margin: var(--es-spacing-5) 0; }
-.es-footer__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--es-spacing-5); }
-.es-footer__legal { margin: 0; color: var(--es-color-text-secondary); max-width: 60ch; }
 .pair-sample { display: inline-grid; place-items: center; font-weight: var(--es-font-weight-bold); font-size: var(--es-font-size-sm); }
 .pair-sample::after { content: "Aa"; }
 .table-wrap:focus-visible { outline: var(--es-focus-ring-width) solid var(--es-color-focus-ring); outline-offset: 2px; }

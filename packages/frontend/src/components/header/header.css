@@ -1,0 +1,137 @@
+/*
+ * Header v0.1.0 — mirrors "Header" in Penpot.
+ * Identity (lockup: Escudo 64×85 + "GOBIERNO / DE ESPAÑA", 12px apart;
+ * 4×48 flag separator; service name), 24px apart, and the language switcher
+ * on the right. 20px top padding, 32px at the sides, none at the bottom.
+ * 4px blue accent along the bottom edge.
+ *
+ * Raw values (no token in Penpot): 20px top padding, 1280px max width,
+ * the 64×85 escudo and the 4×48 flag.
+ *
+ * Responsive (not in Penpot): the header reacts to its own width.
+ * Under 720px the language switcher drops below the identity;
+ * under 640px the flag hides and the service name takes its own line.
+ */
+.es-header {
+  container-type: inline-size;
+  border-bottom: var(--es-border-width-thick) solid var(--es-color-action-primary-bg);
+  background-color: var(--es-color-surface-default);
+  color: var(--es-color-text-primary);
+  font-family: var(--es-font-family-base);
+  font-size: var(--es-font-size-md);
+  line-height: 1.5;
+}
+
+.es-header__container {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--es-spacing-5);
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 20px var(--es-spacing-6) 0;
+}
+
+/* Identity: one link to the service's home page. */
+.es-header__identity {
+  display: flex;
+  align-items: center;
+  gap: var(--es-spacing-5);
+  color: var(--es-color-text-primary);
+  text-decoration: none;
+}
+.es-header__identity:link,
+.es-header__identity:visited { color: var(--es-color-text-primary); }
+.es-header__identity:hover .es-header__service {
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, .0625rem);
+  text-underline-offset: .15em;
+}
+.es-header__identity:focus-visible {
+  outline: var(--es-focus-ring-width) solid transparent;
+  color: var(--es-color-link-focus-text);
+  background-color: var(--es-color-link-focus-bg);
+  box-shadow: 0 -2px var(--es-color-link-focus-bg), 0 var(--es-border-width-thick) var(--es-color-link-focus-text);
+}
+.es-header__identity:focus-visible .es-header__service { text-decoration: none; }
+
+.es-header__lockup {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--es-spacing-3);
+}
+.es-header__escudo {
+  display: block;
+  flex: none;
+  width: 64px;
+  height: 85px;
+}
+.es-header__wordmark {
+  font-weight: var(--es-font-weight-bold);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* Flag separator: red / yellow / red at 1:2:1, square ends. */
+.es-header__flag {
+  flex: none;
+  width: 4px;
+  height: 48px;
+  background: linear-gradient(var(--es-color-red-700) 0 25%, var(--es-color-yellow-flag) 25% 75%, var(--es-color-red-700) 75%);
+}
+
+.es-header__service {
+  font-size: var(--es-font-size-lg);
+  font-weight: var(--es-font-weight-bold);
+  line-height: 1.4;
+}
+
+/* Language switcher */
+.es-header__languages { flex: none; }
+.es-header__language-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--es-spacing-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.es-header__language-current { font-weight: var(--es-font-weight-bold); }
+.es-header__language-link {
+  color: var(--es-color-link-default);
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, .0625rem);
+  text-underline-offset: .15em;
+}
+.es-header__language-link:link,
+.es-header__language-link:visited { color: var(--es-color-link-default); }
+.es-header__language-link:hover { color: var(--es-color-link-hover); }
+.es-header__language-link:focus-visible {
+  outline: var(--es-focus-ring-width) solid transparent;
+  color: var(--es-color-link-focus-text);
+  background-color: var(--es-color-link-focus-bg);
+  box-shadow: 0 -2px var(--es-color-link-focus-bg), 0 var(--es-border-width-thick) var(--es-color-link-focus-text);
+  text-decoration: none;
+}
+
+@container (max-width: 720px) {
+  .es-header__container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--es-spacing-4);
+    padding-bottom: var(--es-spacing-4);
+  }
+}
+@container (max-width: 640px) {
+  .es-header__container { padding-inline: var(--es-spacing-4); }
+  .es-header__identity { flex-wrap: wrap; row-gap: var(--es-spacing-3); }
+  .es-header__flag { display: none; }
+  .es-header__service { flex-basis: 100%; }
+}
+
+@media (forced-colors: active) {
+  .es-header__flag { forced-color-adjust: none; }
+}

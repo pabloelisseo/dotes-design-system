@@ -1,0 +1,77 @@
+/*
+ * Form group v0.1.0 — mirrors the shared "Content" structure and "Error" state of
+ * "Text input", "Textarea", "Select", "Radios" and "Checkboxes" in Penpot.
+ * Label, hint and error message stacked 8px apart; inside a fieldset (Radios,
+ * Checkboxes) legend, hint and items are 12px apart.
+ * Error state: 4px red accent bar on the left, 16px from the content, plus a
+ * visible "Error:" prefix in the message, so it never relies on colour alone.
+ */
+.es-form-group {
+  box-sizing: border-box;
+  margin: 0 0 var(--es-spacing-6);
+}
+.es-form-group:last-child { margin-bottom: 0; }
+
+.es-form-group--error {
+  padding-left: var(--es-spacing-4);
+  border-left: var(--es-accent-border-width) solid var(--es-color-feedback-error);
+}
+
+/* Label: Penpot "Label" — 16px bold, primary text. */
+.es-label {
+  display: block;
+  margin: 0 0 var(--es-spacing-2);
+  color: var(--es-color-text-primary);
+  font-family: var(--es-font-family-base);
+  font-size: var(--es-font-size-md);
+  font-weight: var(--es-font-weight-bold);
+  line-height: 1.5;
+}
+
+/* Hint: Penpot "Hint" — 16px regular, secondary text. */
+.es-hint {
+  display: block;
+  margin: 0 0 var(--es-spacing-2);
+  color: var(--es-color-text-secondary);
+  font-family: var(--es-font-family-base);
+  font-size: var(--es-font-size-md);
+  font-weight: var(--es-font-weight-regular);
+  line-height: 1.5;
+}
+
+/* Error message: Penpot "Error message" — 16px bold, error red, starts with "Error:". */
+.es-error-message {
+  display: block;
+  margin: 0 0 var(--es-spacing-2);
+  color: var(--es-color-feedback-error);
+  font-family: var(--es-font-family-base);
+  font-size: var(--es-font-size-md);
+  font-weight: var(--es-font-weight-bold);
+  line-height: 1.5;
+}
+
+/* Fieldset and legend: Penpot "Radios" / "Checkboxes" — legend 20px bold, 12px gaps. */
+.es-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.es-fieldset__legend {
+  box-sizing: border-box;
+  display: table; /* lets the legend wrap inside the fieldset */
+  max-width: 100%;
+  margin: 0 0 var(--es-spacing-3);
+  padding: 0;
+  color: var(--es-color-text-primary);
+  font-family: var(--es-font-family-base);
+  font-size: var(--es-font-size-lg);
+  font-weight: var(--es-font-weight-bold);
+  line-height: 1.4;
+  white-space: normal;
+}
+/* A page heading inside the legend keeps the legend's look. */
+.es-fieldset__heading { margin: 0; font: inherit; }
+.es-fieldset > .es-hint,
+.es-fieldset > .es-error-message { margin-bottom: var(--es-spacing-3); }
+

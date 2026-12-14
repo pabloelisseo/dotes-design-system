@@ -10,15 +10,23 @@ const groups = [
 ];
 ---
 <nav class="side-nav" aria-label={t.mainNav}>
-  <a class:list={['es-link', 'side-nav__home']} href={ALL_ROUTES.home[lang]} aria-current={page === 'home' ? 'page' : undefined}>{t.nav.home}</a>
+  <!-- Open by default so it works without JS; on narrow screens a script closes it on load. -->
+  <details class="side-nav__disclosure" open>
+  <summary class="side-nav__toggle">{t.menu}</summary>
+  <a class:list={['es-link', 'es-link--no-visited-state', 'side-nav__home']} href={ALL_ROUTES.home[lang]} aria-current={page === 'home' ? 'page' : undefined}>{t.nav.home}</a>
   {groups.map((g) => (
     <>
       <h2 class="side-nav__heading">{g.label}</h2>
       <ul>
         {g.items.map((item) => (
-          <li><a class="es-link" href={ALL_ROUTES[item.id][lang]} aria-current={page === item.id ? 'page' : undefined}>{item.name}</a></li>
+          <li><a class="es-link es-link--no-visited-state" href={ALL_ROUTES[item.id][lang]} aria-current={page === item.id ? 'page' : undefined}>{item.name}</a></li>
         ))}
       </ul>
     </>
   ))}
+  </details>
 </nav>
+<script>
+  const d = document.querySelector<HTMLDetailsElement>('.side-nav__disclosure');
+  if (d && matchMedia('(max-width: 48em)').matches) d.open = false;
+</script>

@@ -48,3 +48,21 @@ test('skip link is the first focusable element and moves focus to main', async (
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
 });
+
+test('no page scrolls sideways on a phone', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'mobile only');
+  for (const path of builtPages()) {
+    await page.goto(path);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect.soft(overflow, path).toBeLessThanOrEqual(0);
+  }
+});
+
+test('side menu is collapsed on a phone and opens on demand', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'mobile only');
+  await page.goto('/componentes/boton/');
+  const nav = page.getByRole('navigation', { name: 'Menú principal' });
+  await expect(nav.getByRole('link', { name: 'Tabla' })).toBeHidden();
+  await nav.getByText('Menú', { exact: true }).click();
+  await expect(nav.getByRole('link', { name: 'Tabla' })).toBeVisible();
+});

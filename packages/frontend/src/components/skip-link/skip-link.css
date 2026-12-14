@@ -1,0 +1,40 @@
+/*
+ * Skip link v0.1.0 — mirrors "Skip link" in Penpot.
+ * Visually hidden until it gets focus. Then: yellow box, 12px × 16px padding,
+ * 16px regular underlined dark text (48px tall).
+ * Put it first in <body>, pointing at <main id="main" tabindex="-1">.
+ */
+.es-skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  outline: var(--es-focus-ring-width) solid transparent; /* shows in forced-colours mode */
+  background-color: var(--es-color-link-focus-bg);
+  color: var(--es-color-link-focus-text);
+  font-family: var(--es-font-family-base);
+  font-size: var(--es-font-size-md);
+  font-weight: var(--es-font-weight-regular);
+  line-height: 1.5;
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, .0625rem);
+  text-underline-offset: .15em;
+}
+.es-skip-link:link,
+.es-skip-link:visited,
+.es-skip-link:hover { color: var(--es-color-link-focus-text); }
+.es-skip-link:focus,
+.es-skip-link:active {
+  position: static;
+  display: inline-block;
+  width: auto;
+  height: auto;
+  padding: var(--es-spacing-3) var(--es-spacing-4);
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+}

@@ -1,0 +1,48 @@
+/*
+ * Table v0.1.0 — mirrors "Table" in Penpot.
+ * Cells: 12px vertical padding, 24px between columns, bold header cells.
+ * 2px dark rule under the header row (bound to color.border.input in
+ * Penpot), 1px subtle rule under every body row.
+ * The caption is not drawn in Penpot; it follows the "Heading S" text style.
+ */
+.es-table {
+  width: 100%;
+  margin: 0 0 var(--es-spacing-6);
+  border-collapse: collapse;
+  border-spacing: 0;
+  color: var(--es-color-text-primary);
+  font-family: var(--es-font-family-base);
+  font-size: var(--es-font-size-md);
+  line-height: 1.5;
+}
+
+.es-table__caption {
+  margin-bottom: var(--es-spacing-4);
+  font-size: var(--es-font-size-lg);
+  font-weight: var(--es-font-weight-bold);
+  line-height: 1.4;
+  text-align: left;
+}
+
+.es-table__header,
+.es-table__cell {
+  padding: var(--es-spacing-3) var(--es-spacing-5) var(--es-spacing-3) 0;
+  border-bottom: var(--es-border-width-thin) solid var(--es-color-border-subtle);
+  text-align: left;
+  vertical-align: top;
+}
+.es-table__header:last-child,
+.es-table__cell:last-child { padding-right: 0; }
+
+.es-table__header { font-weight: var(--es-font-weight-bold); }
+
+.es-table__head .es-table__header {
+  border-bottom: var(--es-border-width-default) solid var(--es-color-border-input);
+}
+
+/* Numbers: right-aligned, equal-width digits so they line up. */
+.es-table__header--numeric,
+.es-table__cell--numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

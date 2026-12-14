@@ -1,0 +1,64 @@
+/*
+ * Error summary v0.1.0 — mirrors "Error summary" in Penpot.
+ * 4px error-red border, 24px from the edge to the content, title 24px bold,
+ * links 16px bold red and underlined, 8px apart. Penpot draws it 640px wide (40em).
+ * It goes at the top of the main content and gets focus when the page loads
+ * (see error-summary.js), so tabindex="-1" makes it focusable.
+ */
+.es-error-summary {
+  box-sizing: border-box;
+  display: block;
+  max-width: 40em;
+  margin: 0 0 var(--es-spacing-6);
+  padding: calc(var(--es-spacing-5) - var(--es-border-width-thick));
+  border: var(--es-border-width-thick) solid var(--es-color-feedback-error);
+  background: var(--es-color-surface-default);
+  color: var(--es-color-text-primary);
+  font-family: var(--es-font-family-base);
+  font-size: var(--es-font-size-md);
+  line-height: 1.5;
+}
+.es-error-summary:focus { outline: none; }
+.es-error-summary:focus-visible,
+.es-error-summary[data-focused] {
+  outline: var(--es-focus-ring-width) solid var(--es-focus-ring-color, var(--es-color-focus-ring));
+  outline-offset: 0;
+}
+
+.es-error-summary__title {
+  margin: 0 0 var(--es-spacing-4);
+  color: var(--es-color-text-primary);
+  font-size: var(--es-font-size-xl);
+  font-weight: var(--es-font-weight-bold);
+  line-height: 1.3;
+}
+
+.es-error-summary__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.es-error-summary__list li { margin: 0 0 var(--es-spacing-2); }
+.es-error-summary__list li:last-child { margin-bottom: 0; }
+
+.es-error-summary__list a {
+  color: var(--es-color-feedback-error);
+  font-weight: var(--es-font-weight-bold);
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, .0625rem);
+  text-underline-offset: .15em;
+}
+.es-error-summary__list a:visited { color: var(--es-color-feedback-error); }
+.es-error-summary__list a:hover { text-decoration-thickness: max(3px, .1875rem); }
+.es-error-summary__list a:focus-visible {
+  outline: var(--es-focus-ring-width) solid transparent; /* visible in forced-colours mode */
+  color: var(--es-color-link-focus-text);
+  background: var(--es-color-link-focus-bg);
+  box-shadow: 0 -2px var(--es-color-link-focus-bg), 0 4px var(--es-color-link-focus-text);
+  text-decoration: none;
+}
+
+@media (forced-colors: active) {
+  .es-error-summary:focus-visible,
+  .es-error-summary[data-focused] { outline-color: Highlight; }
+}

@@ -1,0 +1,70 @@
+/*
+ * Details v0.1.0 — mirrors the "Details" variant set in Penpot
+ * (State: Closed | Open). Native <details>/<summary>, no JavaScript.
+ *
+ * Triangle: 10×12 pointing right when closed, 12×10 pointing down when open,
+ * 8px from the summary text. Penpot lets the text move 2px between states;
+ * here the closed triangle keeps a 12px slot so the text stays put.
+ * The panel reuses the inset text pattern: 4px accent, 16px gap, 8px padding.
+ */
+.es-details {
+  display: block;
+  max-width: 40em;
+  margin: 0 0 var(--es-spacing-6);
+  color: var(--es-color-text-primary);
+  font-family: var(--es-font-family-base);
+  font-size: var(--es-font-size-md);
+  line-height: 1.5;
+}
+
+.es-details__summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--es-spacing-2);
+  color: var(--es-color-link-default);
+  cursor: pointer;
+  list-style: none;
+}
+.es-details__summary::-webkit-details-marker { display: none; }
+
+.es-details__summary::before {
+  content: "";
+  flex: none;
+  width: 0;
+  height: 0;
+  margin-right: 2px;
+  border-style: solid;
+  border-color: transparent transparent transparent currentColor;
+  border-width: 6px 0 6px 10px;
+}
+.es-details[open] > .es-details__summary::before {
+  margin-right: 0;
+  border-color: currentColor transparent transparent transparent;
+  border-width: 10px 6px 0 6px;
+}
+
+.es-details__summary-text {
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, .0625rem);
+  text-underline-offset: .15em;
+}
+
+.es-details__summary:hover { color: var(--es-color-link-hover); }
+.es-details__summary:hover .es-details__summary-text { text-decoration-thickness: max(3px, .1875rem); }
+
+.es-details__summary:focus { outline: none; }
+.es-details__summary:focus-visible {
+  outline: var(--es-focus-ring-width) solid transparent; /* visible in forced-colours mode */
+  color: var(--es-color-link-focus-text);
+  background: var(--es-color-link-focus-bg);
+  box-shadow: 0 -2px var(--es-color-link-focus-bg), 0 var(--es-border-width-thick) var(--es-color-link-focus-text);
+}
+.es-details__summary:focus-visible .es-details__summary-text { text-decoration: none; }
+
+.es-details__text {
+  margin-top: var(--es-spacing-3);
+  padding: var(--es-spacing-2) 0 var(--es-spacing-2) var(--es-spacing-4);
+  border-left: var(--es-accent-border-width) solid var(--es-color-border-subtle);
+}
+.es-details__text > :first-child { margin-top: 0; }
+.es-details__text > :last-child { margin-bottom: 0; }

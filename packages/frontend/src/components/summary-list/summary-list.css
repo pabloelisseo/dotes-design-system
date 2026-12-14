@@ -1,0 +1,39 @@
+/*
+ * Summary list v0.1.0 — mirrors "Summary list" in Penpot.
+ * Rows: 12px vertical padding, 1px subtle divider below each row.
+ * Columns: key 25% (200 of 800), value 50% (400 of 800), action the rest,
+ * 24px between them. Stacks into one column on narrow screens.
+ */
+.es-summary-list {
+  margin: 0 0 var(--es-spacing-6);
+  color: var(--es-color-text-primary);
+  font-family: var(--es-font-family-base);
+  font-size: var(--es-font-size-md);
+  line-height: 1.5;
+}
+
+.es-summary-list__row {
+  display: grid;
+  grid-template-columns: 25% 50% 1fr;
+  column-gap: var(--es-spacing-5);
+  padding: var(--es-spacing-3) 0;
+  border-bottom: var(--es-border-width-thin) solid var(--es-color-border-subtle);
+}
+
+.es-summary-list__key,
+.es-summary-list__value,
+.es-summary-list__actions { margin: 0; min-width: 0; overflow-wrap: break-word; }
+
+.es-summary-list__key { font-weight: var(--es-font-weight-bold); }
+
+/* A row without an action: the value takes the free space. */
+.es-summary-list__value:last-child { grid-column: span 2; }
+
+.es-summary-list__value > p { margin: 0 0 var(--es-spacing-2); }
+.es-summary-list__value > :last-child { margin-bottom: 0; }
+
+@media (max-width: 40em) {
+  .es-summary-list__row { grid-template-columns: minmax(0, 1fr); row-gap: var(--es-spacing-1); }
+  .es-summary-list__value:last-child { grid-column: auto; }
+  .es-summary-list__actions { margin-top: var(--es-spacing-1); }
+}

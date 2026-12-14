@@ -1,0 +1,86 @@
+/*
+ * Radios v0.1.0 — mirrors "Radio" (State: Unselected | Selected | Focus) and
+ * "Radios" in Penpot.
+ * Each item: 32px circle with a 2px input border, a 16px dot when selected,
+ * label 12px to the right, items 12px apart. Focus: 3px ring around the circle.
+ * The native radio stays in place (transparent, 44px hit area over the circle),
+ * so keyboard, screen readers and forms work as usual. The circle and dot are
+ * drawn with borders, so they stay visible in forced-colours mode.
+ */
+.es-radios {
+  --_size: 32px; /* Penpot "Control": 32 × 32, no token */
+  --_dot: 8px;   /* Penpot "Dot": 16 × 16, drawn as an 8px border */
+}
+
+.es-radios__item {
+  box-sizing: border-box;
+  position: relative;
+  min-height: var(--_size);
+  margin: 0 0 var(--es-spacing-3);
+  padding-left: calc(var(--_size) + var(--es-spacing-3));
+  font-family: var(--es-font-family-base);
+  font-size: var(--es-font-size-md);
+  line-height: 1.5;
+}
+.es-radios__item:last-child { margin-bottom: 0; }
+
+.es-radios__input {
+  position: absolute;
+  z-index: 1;
+  top: calc((var(--_size) - 44px) / 2);
+  left: calc((var(--_size) - 44px) / 2);
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.es-radios__label {
+  display: inline-block;
+  padding: var(--es-spacing-1) 0;
+  color: var(--es-color-text-primary);
+  font-weight: var(--es-font-weight-regular);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Circle */
+.es-radios__label::before {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--_size);
+  height: var(--_size);
+  border: var(--es-input-border-width) solid var(--es-color-border-input);
+  border-radius: 50%;
+  background: var(--es-color-surface-default);
+}
+
+/* Dot */
+.es-radios__label::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--_size) / 2 - var(--_dot));
+  left: calc(var(--_size) / 2 - var(--_dot));
+  width: 0;
+  height: 0;
+  border: var(--_dot) solid var(--es-color-text-primary);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.es-radios__input:checked + .es-radios__label::after { opacity: 1; }
+
+.es-radios__input:focus-visible + .es-radios__label::before {
+  outline: var(--es-focus-ring-width) solid var(--es-focus-ring-color, var(--es-color-focus-ring));
+  outline-offset: 0;
+}
+
+@media (forced-colors: active) {
+  .es-radios__label::before { border-color: CanvasText; }
+  .es-radios__label::after { border-color: CanvasText; }
+  .es-radios__input:focus-visible + .es-radios__label::before { outline-color: Highlight; }
+}

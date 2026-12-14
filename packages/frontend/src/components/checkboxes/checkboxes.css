@@ -1,0 +1,89 @@
+/*
+ * Checkboxes v0.1.0 — mirrors "Checkbox" (State: Unchecked | Checked | Focus) and
+ * "Checkboxes" in Penpot.
+ * Each item: 32px square with a 2px input border, Penpot's "Icon / Tick"
+ * (18 × 14, 3px stroke) when checked, label 12px to the right, items 12px apart.
+ * Focus: 3px ring around the square.
+ * The native checkbox stays in place (transparent, 44px hit area over the box),
+ * so keyboard, screen readers and forms work as usual. Box and tick are drawn
+ * with borders, so they stay visible in forced-colours mode.
+ */
+.es-checkboxes {
+  --_size: 32px; /* Penpot "Control": 32 × 32, no token */
+  --_tick: 3px;  /* Penpot "Icon / Tick" stroke, no token */
+}
+
+.es-checkboxes__item {
+  box-sizing: border-box;
+  position: relative;
+  min-height: var(--_size);
+  margin: 0 0 var(--es-spacing-3);
+  padding-left: calc(var(--_size) + var(--es-spacing-3));
+  font-family: var(--es-font-family-base);
+  font-size: var(--es-font-size-md);
+  line-height: 1.5;
+}
+.es-checkboxes__item:last-child { margin-bottom: 0; }
+
+.es-checkboxes__input {
+  position: absolute;
+  z-index: 1;
+  top: calc((var(--_size) - 44px) / 2);
+  left: calc((var(--_size) - 44px) / 2);
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.es-checkboxes__label {
+  display: inline-block;
+  padding: var(--es-spacing-1) 0;
+  color: var(--es-color-text-primary);
+  font-weight: var(--es-font-weight-regular);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Box */
+.es-checkboxes__label::before {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--_size);
+  height: var(--_size);
+  border: var(--es-input-border-width) solid var(--es-color-border-input);
+  border-radius: var(--es-radius-none);
+  background: var(--es-color-surface-default);
+}
+
+/* Tick: an L of two 3px borders (16 × 9) turned 45°, centred like Penpot's icon. */
+.es-checkboxes__label::after {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  top: 9px;
+  left: 8px;
+  width: 16px;
+  height: 9px;
+  border: solid var(--es-color-text-primary);
+  border-width: 0 0 var(--_tick) var(--_tick);
+  transform: rotate(-45deg);
+  opacity: 0;
+}
+
+.es-checkboxes__input:checked + .es-checkboxes__label::after { opacity: 1; }
+
+.es-checkboxes__input:focus-visible + .es-checkboxes__label::before {
+  outline: var(--es-focus-ring-width) solid var(--es-focus-ring-color, var(--es-color-focus-ring));
+  outline-offset: 0;
+}
+
+@media (forced-colors: active) {
+  .es-checkboxes__label::before { border-color: CanvasText; }
+  .es-checkboxes__label::after { border-color: CanvasText; }
+  .es-checkboxes__input:focus-visible + .es-checkboxes__label::before { outline-color: Highlight; }
+}

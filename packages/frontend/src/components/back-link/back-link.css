@@ -1,0 +1,52 @@
+/*
+ * Back link v0.1.0 — mirrors "Back link" in Penpot.
+ * 8×12 chevron, 8px gap, 16px regular underlined text in the primary text colour.
+ * The chevron is drawn in CSS (a mask filled with currentColor), so it follows
+ * the text colour in every state.
+ */
+.es-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--es-spacing-2);
+  margin: var(--es-spacing-4) 0;
+  color: var(--es-color-text-primary);
+  font-family: var(--es-font-family-base);
+  font-size: var(--es-font-size-md);
+  font-weight: var(--es-font-weight-regular);
+  line-height: 1.5;
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, .0625rem);
+  text-underline-offset: .15em;
+}
+.es-back-link::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 12px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M6.6 0 8 1.4 3.4 6 8 10.6 6.6 12 .6 6z'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M6.6 0 8 1.4 3.4 6 8 10.6 6.6 12 .6 6z'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+.es-back-link:link,
+.es-back-link:visited,
+.es-back-link:hover { color: var(--es-color-text-primary); }
+.es-back-link:active,
+.es-back-link:focus-visible {
+  outline: var(--es-focus-ring-width) solid transparent;
+  color: var(--es-color-link-focus-text);
+  background-color: var(--es-color-link-focus-bg);
+  box-shadow: 0 -2px var(--es-color-link-focus-bg), 0 var(--es-border-width-thick) var(--es-color-link-focus-text);
+  text-decoration: none;
+}
+.es-back-link:focus:not(:focus-visible):not(:active) { outline: none; }
+
+/* On dark surfaces. */
+.es-back-link--inverse:link,
+.es-back-link--inverse:visited,
+.es-back-link--inverse:hover { color: var(--es-color-text-inverse); }
+.es-back-link--inverse:active,
+.es-back-link--inverse:focus-visible { color: var(--es-color-link-focus-text); }
+
+@media (forced-colors: active) {
+  .es-back-link::before { forced-color-adjust: none; background-color: LinkText; }
+}
